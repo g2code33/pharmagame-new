@@ -1,0 +1,29 @@
+{
+  "name": "pharmagame-firebase",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "migrate": "node scripts/migrate-xlsx-to-firebase.mjs",
+    "serve": "firebase emulators:start --only hosting,firestore",
+    "deploy": "firebase deploy --only hosting,firestore:rules,firestore:indexes,storage"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.3.1",
+    "@capacitor/cli": "^8.3.1",
+    "@capacitor/core": "^8.3.1",
+    "@capacitor/push-notifications": "^8.0.3",
+    "@capawesome/capacitor-badge": "^8.0.2",
+    "firebase-admin": "^13.8.0",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
+    "firebase-tools": "^14.0.0"
+  },
+  "description": "This folder is the Firebase version of the PHARMAGAME sources. It replaces the Google Apps Script and Google Sheets backend with Firebase Hosting, Firebase Auth, and Cloud Firestore while keeping the same game concepts:",
+  "main": "migrate-to-firebase.js",
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}

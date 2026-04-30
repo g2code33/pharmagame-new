@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "271208302356",
+    "project_id": "pharmagame",
+    "storage_bucket": "pharmagame.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:271208302356:android:804ed352ded641c59ae401",
+        "android_client_info": {
+          "package_name": "com.calcitonin.pharmagame"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "271208302356-oijgdmnoo613a09tjqrotmbssb4lb0so.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCtAmciXQCGNXT4-I0SJ_7DklokK0QjTgI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "271208302356-oijgdmnoo613a09tjqrotmbssb4lb0so.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

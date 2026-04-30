@@ -1,0 +1,16 @@
+{
+  "projects": {
+    "default": "pharmagame",
+    "calcitonin": "pharmagame"
+  },
+  "targets": {
+    "pharmagame": {
+      "hosting": {
+        "app": [
+          "pharmagame"
+        ]
+      }
+    }
+  },
+  "etags": {}
+}
