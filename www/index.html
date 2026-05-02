@@ -1083,6 +1083,36 @@ html, body{
   -webkit-overflow-scrolling:touch;
 }
 
+.androidDownloadCard{
+  width:100%;
+  border:none;
+  border-radius:20px;
+  padding:16px;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  background:linear-gradient(135deg,#111,#0f9d58);
+  color:white;
+  box-shadow:0 14px 28px rgba(0,0,0,.18);
+  font-weight:900;
+}
+
+.androidDownloadCard .material-icons{
+  font-size:36px;
+}
+
+.androidDownloadCard small{
+  display:block;
+  font-size:11px;
+  opacity:.85;
+  letter-spacing:1px;
+}
+
+.androidDownloadCard strong{
+  display:block;
+  font-size:17px;
+}
+
   </style>
  </head>
  <body>
@@ -1404,7 +1434,15 @@ You’re offline — reconnect to continue
 </div>
      <button class="btn secondary" onclick="changeUserEmail()">Change Email</button>
       <textarea class="field profileStudioWide" id="newBio" placeholder="Short bio / status" style="min-height:110px;resize:none"></textarea>
-      <input class="field" id="newPassword" placeholder="New Password" type="password"/>
+     
+<div class="passwordWrap">
+  <input class="field" id="newPassword" placeholder="New Password" type="password"/>
+  <button type="button" class="eyeBtn" onclick="togglePasswordField('newPassword', this)">
+    <span class="material-icons">visibility</span>
+  </button>
+</div>      
+
+      
       <input class="field" id="newAnswer" placeholder="What is your favourite drug?"/>
     </div>
     <div class="smartInfo">Update the details you want to change. Leave any field you do not want to change as it is.</div>
@@ -1620,6 +1658,13 @@ You’re offline — reconnect to continue
       <b>Android:</b><br>
       Open with Chrome → Tap menu → Install app / Add to Home Screen
     </div>
+   <button class="androidDownloadCard" onclick="downloadAndroidApp()">
+  <span class="material-icons">android</span>
+  <div>
+    <small>GET THE APP</small>
+    <strong>Download Android APK</strong>
+  </div>
+</button>
     <button class="btn" onclick="closeInstallGuide()">Got it</button>
   </div>
 </div>
@@ -1792,6 +1837,10 @@ async function loadMaintenanceModeAdmin() {
 
   if (modeEl) modeEl.value = settings.mode;
   if (msgEl) msgEl.value = settings.message;
+}
+
+function downloadAndroidApp() {
+  window.location.href = "https://drive.google.com/file/d/1sIHaUuvisjheh2w6TUuC-5hPRk9BLlPW/view?usp=drivesdk";
 }
 
 function openInstallGuide(){
@@ -2544,11 +2593,13 @@ function renderAnonReactions(msg) {
 }
 
     function waitForFirebaseAndStart() {
+      setupLoginEnterKey();
       if (!window.fb) {
         setTimeout(waitForFirebaseAndStart, 100);
         return;
       }
       window.fb.onAuthStateChanged(window.fb.auth, async user => {
+      
         if (user) {
           try {
             const snap = await window.fb.getDoc(window.fb.doc(window.fb.db, "users", user.uid));
@@ -2645,6 +2696,20 @@ function renderAnonReactions(msg) {
       throw new Error("User not found");
     }
 
+function setupLoginEnterKey() {
+  ["user", "pass"].forEach(id => {
+    const input = document.getElementById(id);
+    if (!input) return;
+
+    input.addEventListener("keydown", function(e) {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        login();
+      }
+    });
+  });
+}
+
     async function login() {
       const loginValue = document.getElementById("user").value.trim();
       const password = document.getElementById("pass").value.trim();
@@ -2662,8 +2727,10 @@ function renderAnonReactions(msg) {
 
       try {
         const persistence = remember ? window.fb.browserLocalPersistence : window.fb.browserSessionPersistence;
-        await window.fb.setPersistence(window.fb.auth, persistence);
-
+await window.fb.setPersistence(
+  window.fb.auth,
+  window.fb.browserLocalPersistence
+);
         let email = "";
         try {
           email = await resolveLoginEmail(loginValue);
@@ -2727,6 +2794,7 @@ startPresenceHeartbeat();
       removeAdminUI();
       document.getElementById("app").style.display = "block";
       renderUserUI(r, firebaseUid);
+      giveDailyLoginReward();
       startLeaderboardListener();
     }
 
@@ -2789,33 +2857,75 @@ startPresenceHeartbeat();
       hint.textContent = "Tap card to pay now";
     }
 
+function showDailyBonusPopup() {
+  const glow = document.getElementById("top3WelcomeGlow");
+  const img = document.getElementById("top3WelcomeImg");
+  const text = document.getElementById("top3WelcomeText");
+
+  if (!glow || !img || !text) {
+    showMsg("Daily Bonus +0.1 Calcitonin 🎁", "#00c853");
+    return;
+  }
+
+  img.src = "https://i.imgur.com/LrVJiYv_d.png?maxwidth=520&shape=thumb&fidelity=high";
+  text.textContent = "DAILY BONUS +0.1 CALCITONIN 🎁";
+
+  glow.style.display = "flex";
+
+  if (window.dailyBonusPopupTimeout) {
+    clearTimeout(window.dailyBonusPopupTimeout);
+  }
+
+  window.dailyBonusPopupTimeout = setTimeout(() => {
+    glow.style.display = "none";
+  }, 4500);
+}
+
 async function giveDailyLoginReward() {
   try {
-    if (!window.currentUID) return;
+    if (!window.currentFirebaseUID) return;
 
     const ref = window.fb.doc(window.fb.db, "users", window.currentFirebaseUID);
     const snap = await window.fb.getDoc(ref);
     if (!snap.exists()) return;
 
     const data = snap.data() || {};
-
     const today = new Date().toISOString().slice(0, 10);
-    const last = data.lastDailyReward || "";
 
-    if (last === today) return;
+    if (data.lastDailyReward === today) return;
 
-    const currentScore = Number(data.score || 0);
+    const oldScore = Number(data.score || 0);
+    const newScore = Number((oldScore + 0.1).toFixed(1));
 
-    await window.fb.updateDoc(ref, {
-      score: Number((currentScore + 0.1).toFixed(1)),
+    await window.fb.setDoc(ref, {
+      score: newScore,
       lastDailyReward: today,
       updatedAt: window.fb.serverTimestamp()
-    });
+    }, { merge: true });
 
-    showMsg("Daily Reward +0.1 Calcitonin 🎁", "#00c853");
+    await window.fb.setDoc(
+  window.fb.doc(window.fb.db, "leaderboard", window.currentFirebaseUID),
+  {
+    uid: window.currentFirebaseUID,
+    userID: data.userID || window.currentUID || "",
+    name: data.name || data.displayName || data.username || "",
+    username: data.username || "",
+    score: newScore,
+    badge: rankFromScore(newScore),
+    cardsWon: Number(data.cardsWon || 0),
+    gold: Number(data.gold || 0),
+    silver: Number(data.silver || 0),
+    bronze: Number(data.bronze || 0),
+    updatedAt: window.fb.serverTimestamp(),
+    updatedAtMs: Date.now()
+  },
+  { merge: true }
+);
 
+showDailyBonusPopup();
   } catch (err) {
-    console.error("Daily reward failed:", err);
+    console.error("Daily bonus failed:", err);
+    showMsg("Daily bonus failed", "#e53935");
   }
 }
 
@@ -5527,8 +5637,8 @@ async function maybeShowFinalWinnerPopup() {
     window.finalWinnerShown = true;
 
     setTimeout(() => {
-      showTop3WelcomeCard(place);
-    }, 1200);
+      showFinalWinnerCard(place);
+    }, 12000);
 
   } catch (err) {
     console.error(err);
@@ -5985,6 +6095,11 @@ function renderAdminNotificationsList(list) {
   list.forEach(n => {
     const row = document.createElement("div");
     row.className = "notificationRow";
+
+    const safeTitle = String(n.title || "Notification").replace(/'/g, "\\'");
+    const safeMessage = String(n.message || "").replace(/'/g, "\\'");
+    const safeTarget = String(n.targetUserID || n.targetUid || "").replace(/'/g, "\\'");
+
     row.innerHTML = `
       <div class="notificationMain">
         <div class="notificationTitle">${n.title || "Notification"}</div>
@@ -5993,10 +6108,13 @@ function renderAdminNotificationsList(list) {
           Target: ${n.targetType === "all" ? "All users" : (n.targetUid || "Direct")} • ${formatDateSmart(n.createdAt || n.createdAtMs || 0)}
         </div>
       </div>
+
       <div class="notificationActions">
-        <button class="miniActionBtn view">Sent</button>
+        <button class="miniActionBtn view" onclick="editNotification('${n.id}', '${safeTitle}', '${safeMessage}', '${safeTarget}')">Edit</button>
+        <button class="miniActionBtn danger" onclick="deleteNotification('${n.id}')">Delete</button>
       </div>
     `;
+
     box.appendChild(row);
   });
 }
@@ -6774,7 +6892,7 @@ async function maybeShowTop3Welcome(data, firebaseUid, forceShow = false) {
     window.top3WelcomeShownFor = key;
     window.lastLeadPopupTime = now;
 
-showFinalWinnerCard(place);
+    showTop3WelcomeCard(place);
   } catch (err) {
     console.error("Top 3 welcome failed", err);
   }

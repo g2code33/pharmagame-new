@@ -1,0 +1,137 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function userPath(uid) {
+      return /databases/$(database)/documents/users/$(uid);
+    }
+
+    function myProfile() {
+      return get(userPath(request.auth.uid));
+    }
+
+    function isAdmin() {
+      return signedIn()
+        && exists(userPath(request.auth.uid))
+        && (
+          myProfile().data.admin == true
+          || myProfile().data.isBoss == true
+          || myProfile().data.role == "admin"
+          || myProfile().data.role == "boss"
+        );
+    }
+
+    function isSelf(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    match /users/{uid} {
+      allow read: if signedIn();
+      allow create, delete: if isAdmin();
+
+      allow update: if isAdmin() || isSelf(uid);
+    }
+
+    match /notifications/{docId} {
+      allow read: if signedIn();
+      allow create, update, delete: if isAdmin();
+
+      // allow users to mark notifications as read
+      allow update: if signedIn()
+        && request.resource.data.diff(resource.data).changedKeys().hasOnly(["readBy"]);
+    }
+
+    match /anonymousChat/{docId} {
+      allow read: if signedIn();
+      allow create: if signedIn();
+      allow update, delete: if isAdmin();
+    }
+
+    match /questions/{docId} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+
+    match /settings/{docId} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+
+    match /leaderboard/{docId} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+
+    match /payments/{docId} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+
+    match /specialPayments/{docId} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+
+    match /specialPaymentRecords/{docId} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+
+    match /awards/{docId} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+
+    match /results/{docId} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+
+    match /battles/{docId} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+
+    match /system/{docId} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+
+    match /loginIndex/{key} {
+      allow get: if true;
+      allow list: if false;
+      allow create: if signedIn()
+        && request.resource.data.uid == request.auth.uid;
+      allow update, delete: if isAdmin()
+        || (signedIn() && resource.data.uid == request.auth.uid);
+    }
+    match /usernames/{username} {
+  allow get: if true;
+  allow list: if false;
+  allow create, update, delete: if signedIn();
+}
+
+match /userIds/{userId} {
+  allow get: if true;
+  allow list: if false;
+  allow create, update, delete: if signedIn();
+}
+match /notifications/{docId} {
+  allow read: if signedIn();
+  allow create, delete: if isAdmin();
+  allow update: if isAdmin()
+    || (signedIn()
+      && request.resource.data.diff(resource.data).changedKeys().hasOnly(["readBy"]));
+}
+
+match /anonymousChat/{docId} {
+  allow read: if signedIn();
+  allow create: if signedIn();
+  allow update, delete: if isAdmin();
+}
+  }
+}
