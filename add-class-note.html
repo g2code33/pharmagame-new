@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <h2>Add Class Note</h2>
+
+  <input id="title" placeholder="Title" value="Test Note"><br><br>
+  <input id="sourceLabel" placeholder="Source Label" value="Test Note - Section 1"><br><br>
+  <textarea id="content" style="width:100%;height:180px;">Paracetamol is an analgesic and antipyretic drug.</textarea><br><br>
+
+  <button onclick="addNote()">Add Note</button>
+
+  <p id="msg"></p>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {
+  getFirestore,
+  collection,
+  doc,
+  getDoc,
+  getDocs,
+  setDoc,
+  query,
+  deleteDoc,
+  orderBy
+} from "https://www.gstatic.com/firebasejs/12.12.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAXESNut7Hvc3kgea3Kuo4aANxEFuxfX4U",
+      authDomain: "pharmagame.firebaseapp.com",
+      projectId: "pharmagame",
+      storageBucket: "pharmagame.firebasestorage.app",
+      messagingSenderId: "271208302356",
+      appId: "1:271208302356:web:b95116f3838dda249ae401"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    window.addNote = async function () {
+      try {
+        const email = prompt("Admin email:");
+        const password = prompt("Admin password:");
+
+        await signInWithEmailAndPassword(auth, email, password);
+
+        await addDoc(collection(db, "classNotes"), {
+          title: document.getElementById("title").value,
+          sourceLabel: document.getElementById("sourceLabel").value,
+          content: document.getElementById("content").value,
+          createdAtMs: Date.now()
+        });
+
+        document.getElementById("msg").innerText = "Class note added ✅";
+      } catch (err) {
+        console.error(err);
+        document.getElementById("msg").innerText = err.message;
+      }
+    };
+  </script>
+</body>
+</html>

@@ -131,7 +131,35 @@ match /notifications/{docId} {
 match /anonymousChat/{docId} {
   allow read: if signedIn();
   allow create: if signedIn();
+
+  // allow users to react with emojis
+  allow update: if signedIn()
+    && request.resource.data.diff(resource.data).changedKeys()
+      .hasOnly(["reactions", "updatedAtMs"]);
+
   allow update, delete: if isAdmin();
+}
+match /userIds/{id} {
+  allow get: if true;
+  allow list: if false;
+  allow create, update, delete: if signedIn();
+}
+
+match /usernames/{name} {
+  allow get: if true;
+  allow list: if false;
+  allow create, update, delete: if signedIn();
+}
+
+match /loginIndex/{key} {
+  allow get: if true;
+  allow list: if false;
+  allow create, update, delete: if signedIn();
+}
+
+match /leaderboard/{uid} {
+  allow read: if signedIn();
+  allow write: if isAdmin() || isSelf(uid);
 }
   }
 }

@@ -12,6 +12,7 @@
 <meta name="theme-color" content="#00c853">
 
 <link rel="apple-touch-icon" href="/icon-192.png">
+<link rel="icon" href="/icon-192.png">
 <link rel="manifest" href="/manifest.json">
 
   <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
@@ -38,7 +39,11 @@
       opacity:0;pointer-events:none;transition:.25s;z-index:2147483647;
     }
     #saveToast{bottom:155px;background:#111}
-    #msgToast{bottom:118px;background:#111}
+    #msgToast{
+  top:90px;
+  bottom:auto;
+  background:#111;
+}
     #saveToast.show,#msgToast.show{opacity:1}
 
     #intro{
@@ -295,6 +300,51 @@ display:flex;
 flex-direction:column;
 gap:10px;
 margin-top:12px;
+}
+
+.rxProgressCard{
+  position:relative;
+  overflow:hidden;
+  background:
+    linear-gradient(rgba(0,0,0,.45), rgba(0,0,0,.72)),
+    url("https://i.imgur.com/P47Oe9E_d.jpeg?maxwidth=520&shape=thumb&fidelity=high") center/cover no-repeat !important;
+
+  border:1px solid rgba(255,255,255,.14);
+  box-shadow:0 14px 34px rgba(0,0,0,.22);
+  backdrop-filter:blur(12px);
+
+  min-height:130px;
+
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+}
+
+.rxProgressCard .cardLabel{
+  color:#fff;
+  font-size:15px;
+  font-weight:900;
+  letter-spacing:.3px;
+  text-shadow:0 2px 10px rgba(0,0,0,.45);
+}
+
+.rxProgressCard .cardValue{
+  color:#00ff9d;
+  font-size:34px;
+  font-weight:1000;
+  margin-top:6px;
+  text-shadow:0 0 18px rgba(0,255,157,.45);
+}
+.rxProgressCard .cardValue{
+  bottom:auto !important;
+  top:18px !important;
+  font-size:34px !important;
+  background:rgba(0,200,83,.92) !important;
+  box-shadow:0 0 18px rgba(0,255,157,.45);
+}
+
+.rxProgressCard .cardLabel{
+  bottom:18px !important;
 }
 
 .userManagerSearch{
@@ -1111,6 +1161,648 @@ html, body{
 .androidDownloadCard strong{
   display:block;
   font-size:17px;
+}/* PHONE SIZE FIX */
+html, body{
+  width:100%;
+  max-width:100%;
+  overflow-x:hidden !important;
+  -webkit-text-size-adjust:100%;
+}
+
+#app{
+  width:100%;
+  max-width:480px;
+  margin:0 auto;
+}
+
+.row{
+  gap:10px !important;
+  padding:0 12px !important;
+}
+
+.dark{
+  min-height:145px !important;
+  padding:65px 10px 16px !important;
+}
+
+.cardBox{
+  padding:22px 16px !important;
+}
+
+.big{
+  font-size:34px !important;
+}
+
+.fab{
+  width:78px !important;
+  height:78px !important;
+  font-size:26px !important;
+}
+
+@media (max-width:360px){
+  .gameTitle{
+    font-size:24px !important;
+  }
+
+  .dashboardActionGrid,
+  .homeQuickGrid,
+  .dashboardStats,
+  .profileGrid{
+    grid-template-columns:1fr !important;
+  }
+
+  .dark{
+    min-height:130px !important;
+  }
+
+  .cardValue,
+  .cardLabel{
+    font-size:11px !important;
+    max-width:92%;
+  }
+}
+
+/* STATIC TOP HEADER */
+.gameTitleRow{
+  position:fixed;
+  top:0;
+  left:50%;
+  transform:translateX(-50%);
+  width:100%;
+  max-width:480px;
+  z-index:999;
+  background:#f4f7f6;
+  padding:10px 12px 8px;
+  margin:0 !important;
+  box-shadow:0 8px 20px rgba(0,0,0,.08);
+}
+
+#app{
+  padding-top:72px;
+}
+
+.classAiChatWrap{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+
+.aiChatBox{
+  min-height:360px;
+  height:65vh;
+  overflow-y:auto;
+  background:#f7faf8;
+  border-radius:22px;
+  padding:14px;
+  box-shadow:inset 0 0 0 1px rgba(15,157,88,.08);
+}
+
+.aiMsg{
+  max-width:88%;
+  padding:12px 14px;
+  border-radius:18px;
+  margin-bottom:10px;
+  font-size:14px;
+  line-height:1.55;
+  white-space:pre-wrap;
+}
+
+.aiMsg.user{
+  margin-left:auto;
+  background:#00c853;
+  color:#fff;
+  border-bottom-right-radius:6px;
+}
+
+.aiMsg.bot{
+  margin-right:auto;
+  background:#fff;
+  color:#173225;
+  border-bottom-left-radius:6px;
+  box-shadow:0 6px 18px rgba(0,0,0,.06);
+}
+
+.aiComposer{
+  display:flex;
+  gap:10px;
+  align-items:flex-end;
+}
+
+.aiComposer textarea{
+  margin-top:0;
+  min-height:58px !important;
+  flex:1;
+}
+
+.aiSendBtn{
+  width:auto !important;
+  padding:16px 18px !important;
+  margin-top:0 !important;
+}
+
+.aiComposer{
+  position:sticky;
+  bottom:0;
+  background:#f7faf8;
+  padding-top:10px;
+}
+#outsideSourceBtn{
+  width:auto !important;
+  align-self:flex-start;
+  padding:12px 16px !important;
+  font-size:14px;
+}
+
+.classAiFileGrid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+  margin-top:12px;
+}
+
+.classAiFileCard{
+  background:linear-gradient(135deg,#f7faf8,#ffffff);
+  border:1px solid rgba(15,157,88,.12);
+  border-radius:20px;
+  padding:14px;
+  box-shadow:0 10px 24px rgba(0,0,0,.06);
+}
+
+.classAiFileIcon{
+  width:54px;
+  height:54px;
+  border-radius:16px;
+  background:linear-gradient(135deg,#FFD600,#fff4a3);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:30px;
+  margin-bottom:10px;
+}
+
+.classAiFileTitle{
+  font-size:15px;
+  font-weight:900;
+  color:#123727;
+  line-height:1.3;
+}
+
+.classAiFileMeta{
+  font-size:12px;
+  color:#66736b;
+  line-height:1.4;
+  margin-top:6px;
+}
+
+.classAiFilePreview{
+  font-size:12px;
+  color:#203a2c;
+  line-height:1.45;
+  margin-top:10px;
+  background:#f1f8f4;
+  padding:10px;
+  border-radius:14px;
+  max-height:72px;
+  overflow:hidden;
+}
+
+.classAiFileActions{
+  display:flex;
+  gap:8px;
+  margin-top:12px;
+}
+
+.classAiFileActions button{
+  flex:1;
+}
+
+@media(max-width:480px){
+  .classAiFileGrid{
+    grid-template-columns:1fr;
+  }
+}
+
+.aiQuickPrompts{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin:8px 0 14px;
+}
+
+.aiQuickPrompts button{
+  border:none;
+  border-radius:999px;
+  padding:10px 12px;
+  background:#e9f7ef;
+  color:#0f6d42;
+  font-size:12px;
+  font-weight:900;
+  cursor:pointer;
+}
+
+.aiQuickPrompts button:active{
+  transform:scale(.96);
+}
+
+.aiTypingDots{
+  display:inline-flex;
+  gap:4px;
+  align-items:center;
+}
+
+.aiTypingDots span{
+  width:7px;
+  height:7px;
+  background:#0f9d58;
+  border-radius:50%;
+  animation:aiDotPulse 1s infinite ease-in-out;
+}
+
+.aiTypingDots span:nth-child(2){animation-delay:.15s}
+.aiTypingDots span:nth-child(3){animation-delay:.3s}
+
+@keyframes aiDotPulse{
+  0%,80%,100%{opacity:.3;transform:translateY(0)}
+  40%{opacity:1;transform:translateY(-4px)}
+}
+
+/* FULL SCREEN CLASS AI */
+#aiSection{
+  min-height:calc(100vh - 78px);
+  padding-bottom:0 !important;
+}
+
+#aiSection .dashboardWrap{
+  padding:0 8px 0 !important;
+}
+
+#aiSection .dashboardCard{
+  height:calc(100vh - 150px);
+  margin-bottom:0 !important;
+  padding:10px !important;
+  border-radius:18px;
+  display:flex;
+  flex-direction:column;
+}
+
+.classAiChatWrap{
+  flex:1;
+  min-height:0;
+  display:flex;
+  flex-direction:column;
+}
+
+.aiChatBox{
+  flex:1;
+  min-height:0 !important;
+  max-height:none !important;
+  height:auto !important;
+  overflow-y:auto;
+  padding-bottom:14px;
+}
+
+#aiSection .aiComposer{
+  position:fixed !important;
+  left:50%;
+  transform:translateX(-50%);
+  bottom:82px;
+  width:100%;
+  max-width:480px;
+  z-index:900;
+  background:#fff;
+  padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+  border-top:1px solid rgba(15,157,88,.10);
+  box-shadow:0 -8px 18px rgba(0,0,0,.08);
+}
+
+#aiSection .aiChatBox{
+  padding-bottom:120px !important;
+}
+
+#aiQuestion{
+  min-height:52px !important;
+  max-height:110px;
+}
+
+#aiSection .sectionTitle{
+  margin:8px 12px 4px !important;
+}
+
+#aiSection .sectionSub{
+  margin:0 12px 8px !important;
+}
+
+.aiToolBar{
+  display:flex;
+  gap:8px;
+  padding:8px 0;
+}
+
+.aiToolBar button{
+  border:none;
+  border-radius:999px;
+  padding:10px 13px;
+  background:#e9f7ef;
+  color:#0f6d42;
+  font-size:12px;
+  font-weight:900;
+}
+
+.aiMsgActions{
+  display:flex;
+  gap:6px;
+  flex-wrap:wrap;
+  margin-top:10px;
+}
+
+.aiMsgActions button{
+  border:none;
+  border-radius:999px;
+  padding:8px 10px;
+  background:#e9f7ef;
+  color:#0f6d42;
+  font-size:11px;
+  font-weight:900;
+  cursor:pointer;
+}
+.aiMsgBody{
+  white-space:pre-wrap;
+}
+
+.aiMsgActions{
+  display:flex;
+  gap:6px;
+  flex-wrap:wrap;
+  margin-top:10px;
+  border-top:1px solid rgba(15,157,88,.10);
+  padding-top:8px;
+}
+
+.aiMsgActions button{
+  border:none;
+  border-radius:999px;
+  padding:8px 10px;
+  background:#e9f7ef;
+  color:#0f6d42;
+  font-size:11px;
+  font-weight:900;
+  cursor:pointer;
+}
+
+.rxModalCard{
+  background:linear-gradient(180deg,#ffffff,#f4fff8);
+}
+
+#rxProgressSection{
+  padding:0 14px 120px;
+  min-height:calc(100vh - 72px);
+  background:linear-gradient(180deg,#f4fff8,#f4f7f6);
+}
+
+.rxPageHeader{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  padding:18px 6px 14px;
+}
+
+.rxBackBtn{
+  width:46px;
+  height:46px;
+  border:none;
+  border-radius:50%;
+  background:#111;
+  color:#fff;
+  font-size:24px;
+  font-weight:900;
+}
+
+.rxPageHeader h2{
+  margin:0;
+  font-size:26px;
+  font-weight:1000;
+  color:#123727;
+}
+
+.rxPageHeader p{
+  margin:4px 0 0;
+  font-size:13px;
+  color:#66736b;
+}
+
+.rxHero{
+  margin:8px 0 18px;
+  padding:22px;
+  border-radius:30px;
+  color:#fff;
+  background:
+    radial-gradient(circle at top right,rgba(255,214,0,.35),transparent 35%),
+    linear-gradient(135deg,#071f16,#0f9d58,#00c853);
+  box-shadow:0 18px 40px rgba(0,200,83,.30);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  overflow:hidden;
+}
+
+.rxHeroTitle{
+  font-size:21px;
+  font-weight:1000;
+}
+
+.rxHeroSub{
+  margin-top:5px;
+  font-size:13px;
+  opacity:.9;
+  line-height:1.4;
+}
+
+#rxHeroPercent{
+  min-width:92px;
+  height:92px;
+  border-radius:50%;
+  background:rgba(255,255,255,.18);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:30px;
+  font-weight:1000;
+  border:3px solid rgba(255,255,255,.45);
+  box-shadow:inset 0 0 18px rgba(255,255,255,.15);
+}
+
+#rxCoursesBox{
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+}
+
+.rxCourseCard{
+  background:#fff;
+  border-radius:28px;
+  padding:16px;
+  box-shadow:0 14px 34px rgba(0,0,0,.08);
+  border:1px solid rgba(15,157,88,.10);
+  overflow:hidden;
+}
+
+.rxCourseTop{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+}
+
+.rxCourseIcon{
+  width:52px;
+  height:52px;
+  border-radius:18px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:linear-gradient(135deg,#e9f7ef,#fff8d6);
+  font-size:27px;
+  flex-shrink:0;
+}
+
+.rxCourseInfo{
+  flex:1;
+  min-width:0;
+}
+
+.rxCourseTitle{
+  font-size:18px;
+  font-weight:1000;
+  color:#123727;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+.rxCourseMeta{
+  font-size:12px;
+  color:#66736b;
+  margin-top:4px;
+  font-weight:700;
+}
+
+.rxPercent{
+  min-width:58px;
+  height:58px;
+  border-radius:50%;
+  background:conic-gradient(#00c853 var(--rxDeg), #e8f5e9 0deg);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:13px;
+  font-weight:1000;
+  color:#123727;
+  position:relative;
+}
+
+.rxPercent::before{
+  content:"";
+  position:absolute;
+  inset:7px;
+  background:#fff;
+  border-radius:50%;
+}
+
+.rxPercent span{
+  position:relative;
+  z-index:1;
+}
+
+.rxBar{
+  height:12px;
+  background:#eef5f0;
+  border-radius:999px;
+  overflow:hidden;
+  margin:14px 0 10px;
+}
+
+.rxFill{
+  height:100%;
+  border-radius:999px;
+  background:linear-gradient(90deg,#00e676,#00c853,#ffd600);
+  transition:.35s;
+}
+
+.rxOpenBtn{
+  width:100%;
+  border:none;
+  margin-top:10px;
+  padding:13px 14px;
+  border-radius:16px;
+  background:#f4fff8;
+  color:#0f6d42;
+  font-weight:1000;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.rxTopicsWrap{
+  margin-top:12px;
+  display:none;
+}
+
+.rxCourseCard.open .rxTopicsWrap{
+  display:block;
+}
+
+.rxTopic{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:13px;
+  border-radius:18px;
+  background:#f8fbf9;
+  margin-top:9px;
+  border:1px solid #edf2ef;
+}
+
+.rxTopic input{
+  width:22px;
+  height:22px;
+  accent-color:#00c853;
+}
+
+.rxTopic span{
+  font-size:14px;
+  font-weight:800;
+  color:#173225;
+}
+
+.rxTopic.checked{
+  background:linear-gradient(135deg,#e9f7ef,#ffffff);
+  border-color:rgba(0,200,83,.25);
+}
+
+.rxEmpty{
+  background:#fff;
+  border-radius:26px;
+  padding:22px;
+  text-align:center;
+  color:#66736b;
+  box-shadow:0 14px 34px rgba(0,0,0,.08);
+}
+
+#rxProgressSection{
+  padding-top:82px !important;
+}
+
+.rxPageHeader{
+  position:fixed;
+  top:72px;
+  left:50%;
+  transform:translateX(-50%);
+  width:100%;
+  max-width:480px;
+  z-index:950;
+  background:#f4fff8;
+  padding:12px 14px;
+  box-shadow:0 10px 24px rgba(0,0,0,.08);
 }
 
   </style>
@@ -1238,6 +1930,8 @@ You’re offline — reconnect to continue
         <div class="dashboardHeroSub">Calcitonin Version 1 🥳.</div>
       </div>
       
+      
+
       <div class="dashboardCard" id="questionOfDayCard">
         <div class="dashboardCardTitle">Question of the Day</div>
         <div class="questionHero">
@@ -1297,6 +1991,67 @@ You’re offline — reconnect to continue
       </div>
     </div>
    </div>
+<div class="appSection" id="aiSection">
+  <div class="sectionTitle">pharmaGAME Class AI 🧠</div>
+  <div class="sectionSub">
+    Ask questions from class sources only. If not found, AI will ask before using outside sources.
+  </div>
+
+  <div class="dashboardWrap">
+    <div class="dashboardCard">
+      <div class="dashboardCardTitle">Ask Class AI</div>
+
+     <div class="classAiChatWrap">
+  <div id="aiChatBox" class="aiChatBox">
+  <div class="aiMsg bot">
+    Heyyy 👋 I’m Rx30 Class AI 💊
+    Ask me anything from your uploaded class sources.
+
+    Try:
+    • Explain quinolones
+    • Generate assertion questions
+    • Summarize this topic
+    • Give me exam-style MCQs
+  </div>
+
+  <div class="aiQuickPrompts">
+    <button onclick="fillAIQuestion('Summarize this topic from the uploaded class sources')">Summarize</button>
+    <button onclick="fillAIQuestion('Generate assertion-reason questions from the uploaded class sources')">Assertion Qs</button>
+    <button onclick="fillAIQuestion('Create difficult MCQs from the uploaded class sources')">MCQs</button>
+    <button onclick="fillAIQuestion('Explain this topic like I am preparing for exams')">Exam Explain</button>
+  <button onclick="fillAIQuestion('Revise me on topics I haven’t completed.')">Revise Pending</button>
+
+<button onclick="fillAIQuestion('Quiz me from pending Pharmacognosy topics.')">Pending Quiz</button>
+
+<button onclick="fillAIQuestion('Which courses am I behind in?')">Behind?</button>
+
+<button onclick="fillAIQuestion('What should I study next?')">Study Next</button>
+  </div>
+</div>
+
+  <button id="outsideSourceBtn" class="btn secondary" style="display:none;" onclick="askClassAI(true)">
+    Yes, use outside sources
+  </button>
+
+  <div class="aiToolBar">
+  <button onclick="downloadAIChat()">Download</button>
+  <button onclick="copyAIChat()">Copy</button>
+  <button onclick="shareAIChat()">Share</button>
+</div>
+
+  <div class="aiComposer">
+    <textarea class="field" id="aiQuestion"
+      placeholder="Ask your pharmacy question..."
+      style="resize:none"></textarea>
+
+    <button class="btn aiSendBtn" onclick="askClassAI()">Send</button>
+  </div>
+</div>
+    </div>
+  </div>
+</div>
+
+
 <div class="appSection" id="awardsSection">
     <div class="sectionTitle">Awards & Leaderboard</div>
     <div class="sectionSub">See every player’s exact position. The top 3 get a flashy podium, while the full table shows everyone else.</div>
@@ -1345,14 +2100,16 @@ You’re offline — reconnect to continue
             <div class="dashboardMeta">
               <span id="phone">-</span><br>
               User ID: <span id="uid">-</span><br>
+              Email: <span id="profileSnapshotEmail">-</span><br>
               Rank Board: <span id="badge">-</span>
             </div>
             <div class="profileTapHint">Tap your photo to change it instantly.</div>
           </div>
         </div>
       </div>
-      <div class="content" style="padding-top:4px">
-        <div class="row">
+<div id="homePage" class="appPage" style="display:block;">
+  <div class="content" style="padding-top:4px">
+      <div class="row">
           <div class="cardBox scoreCard">
             <div class="scoreTitle">Score</div>
             <div class="big"><span id="score"></span><span class="unit">Calcitonin</span></div>
@@ -1387,29 +2144,70 @@ You’re offline — reconnect to continue
             <div class="cardLabel">Rules</div>
             <h2 class="cardValue">View</h2>
           </div>
+
         </div>
-      </div>
+
+<div class="row">
+
+<div class="dark rxProgressCard clickable" onclick="openRxProgress()">
+  <div class="cardLabel">Rx Progress</div>
+  <h2 class="cardValue" id="rxProgressMini">0%</h2>
+</div>
+
+</div>
+</div> <!-- profileWrap end -->
+</div> <!-- profileSection end -->
+</div> <!-- content end -->
+</div> <!-- homePage end -->
+
+<div class="appSection" id="rxProgressSection">
+
+  <div class="rxPageHeader">
+    <button onclick="openProfileTab()" class="rxBackBtn">←</button>
+    <div>
+      <h2>💊 Rx Progress</h2>
+      <p>Track your lectures, slides and class coverage</p>
     </div>
-   </div>
+  </div>
+
+  <div class="rxHero">
+    <div>
+      <div class="rxHeroTitle">Class Coverage</div>
+      <div class="rxHeroSub">Stay on top of every treated topic ✨</div>
+    </div>
+    <div id="rxHeroPercent">0%</div>
+  </div>
+
+  <div id="rxCoursesBox"></div>
+
+</div>
+    
    <div class="fab" onclick="openQuestionCenter()" title="Question center">
   Rx
   <span class="notifCount" id="questionCount">0</span>
 </div>
-   <div class="bottom">
-    <div class="navItem active" id="bottomHomeBtn" onclick="openHomeTab()">
-     <img alt="home" src="https://img.icons8.com/fluency/48/home.png"/>
-     <span>Home</span>
-    </div>
-    <div class="navItem" id="bottomTrophyBtn" onclick="openAwardsTab()">
-     <img alt="trophy" src="https://img.icons8.com/fluency/48/trophy.png"/>
-     <span>Awards</span>
-    </div>
-    <div class="navItem" id="bottomUserBtn" onclick="openProfileTab()">
-     <img alt="user" src="https://img.icons8.com/fluency/48/user-male-circle.png"/>
-     <span>Profile</span>
-    </div>
-   </div>
+  <div class="bottom">
+  <div class="navItem active" id="bottomHomeBtn" onclick="openHomeTab()">
+    <img alt="home" src="https://img.icons8.com/fluency/48/home.png"/>
+    <span>Home</span>
   </div>
+
+  <div class="navItem" id="bottomAIBtn" onclick="openAITab()">
+    <img alt="ai" src="https://i.imgur.com/QjIL6uJ.png"/>
+    <span>AI</span>
+  </div>
+
+  <div class="navItem" id="bottomTrophyBtn" onclick="openAwardsTab()">
+    <img alt="trophy" src="https://img.icons8.com/fluency/48/trophy.png"/>
+    <span>Awards</span>
+  </div>
+
+  <div class="navItem" id="bottomUserBtn" onclick="openProfileTab()">
+    <img alt="user" src="https://img.icons8.com/fluency/48/user-male-circle.png"/>
+    <span>Profile</span>
+  </div>
+</div>
+</div> <!-- CLOSE APP HERE -->
   <div class="modal" id="profileModal">
    <div class="modalCard">
     <h2>
@@ -1467,6 +2265,8 @@ You’re offline — reconnect to continue
     </div>
    </div>
   </div>
+
+  
 
   <div class="modal" id="cardsGalleryModal">
    <div class="modalCard">
@@ -1728,8 +2528,8 @@ window.lastLeadPopupRank = 0;
 window.finalWinnerShown = false;
 window.lastLeadPopupTime = 0;
 
-const APP_VERSION = "1.0.5";
-const LATEST_APP_VERSION = "1.0.5";
+const APP_VERSION = "1.0.7";
+const LATEST_APP_VERSION = "1.0.7";
 
 function updateOfflineBanner(){
   const banner = document.getElementById("offlineBanner");
@@ -1826,6 +2626,167 @@ async function saveMaintenanceMode() {
   } catch (err) {
     console.error(err);
     showMsg("Failed to save maintenance mode", "#e53935");
+  }
+}
+
+async function loadRxAdminManager(){
+  const select = document.getElementById("rxAdminCourseSelect");
+  const list = document.getElementById("rxAdminList");
+  if(!select || !list) return;
+
+  select.innerHTML = "";
+  list.innerHTML = "Loading Rx Progress courses...";
+
+  try{
+    const snap = await window.fb.getDocs(
+      window.fb.collection(window.fb.db, "rxCourses")
+    );
+
+    let html = "";
+
+    for(const courseDoc of snap.docs){
+      const course = courseDoc.data();
+      const courseId = courseDoc.id;
+
+      const option = document.createElement("option");
+      option.value = courseId;
+      option.textContent = course.title || courseId;
+      select.appendChild(option);
+
+      const topicsSnap = await window.fb.getDocs(
+        window.fb.query(
+          window.fb.collection(window.fb.db, "rxCourses", courseId, "topics"),
+          window.fb.orderBy("order", "asc")
+        )
+      );
+
+      html += `
+        <div class="paymentRow">
+          <div class="paymentMain">
+            <div class="paymentUser">📚 ${course.title || courseId}</div>
+            <div class="paymentMeta">${topicsSnap.size} topics • ID: ${courseId}</div>
+          </div>
+          <button class="miniBtn" onclick="deleteRxCourse('${courseId}')">Delete</button>
+        </div>
+      `;
+
+      topicsSnap.docs.forEach(t => {
+        const topic = t.data();
+        html += `
+          <div class="paymentRow" style="margin-left:14px;background:#f7faf8;">
+            <div class="paymentMain">
+              <div class="paymentUser">↳ ${topic.title || t.id}</div>
+              <div class="paymentMeta">Order: ${topic.order || 0} • ID: ${t.id}</div>
+            </div>
+            <button class="miniBtn" onclick="deleteRxTopic('${courseId}','${t.id}')">Delete</button>
+          </div>
+        `;
+      });
+    }
+
+    list.innerHTML = html || `<div class="adminMini">No Rx Progress courses yet.</div>`;
+
+  }catch(err){
+    console.error(err);
+    list.innerHTML = `<div class="adminMini">Failed to load Rx Progress courses.</div>`;
+  }
+}
+
+async function saveRxCourse(){
+  const id = document.getElementById("rxAdminCourseId").value.trim().toLowerCase().replace(/\s+/g,"_");
+  const title = document.getElementById("rxAdminCourseTitle").value.trim();
+
+  if(!id || !title) return showMsg("Enter course ID and title", "#e53935");
+
+  try{
+    await window.fb.setDoc(
+      window.fb.doc(window.fb.db, "rxCourses", id),
+      {
+        title,
+        createdAt: window.fb.serverTimestamp(),
+        updatedAtMs: Date.now()
+      },
+      { merge:true }
+    );
+
+    document.getElementById("rxAdminCourseId").value = "";
+    document.getElementById("rxAdminCourseTitle").value = "";
+
+    showMsg("Course saved ✅", "#00c853");
+    await loadRxAdminManager();
+
+  }catch(err){
+    console.error(err);
+    showMsg("Failed to save course", "#e53935");
+  }
+}
+
+async function saveRxTopic(){
+  const courseId = document.getElementById("rxAdminCourseSelect").value;
+  const topicId = document.getElementById("rxAdminTopicId").value.trim().toLowerCase().replace(/\s+/g,"_");
+  const title = document.getElementById("rxAdminTopicTitle").value.trim();
+  const order = Number(document.getElementById("rxAdminTopicOrder").value || 0);
+
+  if(!courseId) return showMsg("Select course first", "#e53935");
+  if(!topicId || !title) return showMsg("Enter topic ID and title", "#e53935");
+
+  try{
+    await window.fb.setDoc(
+      window.fb.doc(window.fb.db, "rxCourses", courseId, "topics", topicId),
+      {
+        title,
+        order,
+        treated:true,
+        createdAt: window.fb.serverTimestamp(),
+        updatedAtMs: Date.now()
+      },
+      { merge:true }
+    );
+
+    document.getElementById("rxAdminTopicId").value = "";
+    document.getElementById("rxAdminTopicTitle").value = "";
+    document.getElementById("rxAdminTopicOrder").value = "";
+
+    showMsg("Topic added ✅", "#00c853");
+    await loadRxAdminManager();
+
+  }catch(err){
+    console.error(err);
+    showMsg("Failed to add topic", "#e53935");
+  }
+}
+
+async function deleteRxCourse(courseId){
+  if(!confirm("Delete this course? Topics may remain in subcollection.")) return;
+
+  try{
+    await window.fb.deleteDoc(
+      window.fb.doc(window.fb.db, "rxCourses", courseId)
+    );
+
+    showMsg("Course deleted ✅", "#00c853");
+    await loadRxAdminManager();
+
+  }catch(err){
+    console.error(err);
+    showMsg("Failed to delete course", "#e53935");
+  }
+}
+
+async function deleteRxTopic(courseId, topicId){
+  if(!confirm("Delete this topic?")) return;
+
+  try{
+    await window.fb.deleteDoc(
+      window.fb.doc(window.fb.db, "rxCourses", courseId, "topics", topicId)
+    );
+
+    showMsg("Topic deleted ✅", "#00c853");
+    await loadRxAdminManager();
+
+  }catch(err){
+    console.error(err);
+    showMsg("Failed to delete topic", "#e53935");
   }
 }
 
@@ -1945,7 +2906,53 @@ if ("serviceWorker" in navigator) {
     }
 
     function openPaymentLink() {
-      window.open(PAYMENT_LINK, "_blank");
+      startNormalPayment();
+    }
+
+    async function startNormalPayment() {
+      if (!window.currentFirebaseUID || !window.currentUserData) {
+        showMsg("Login first", "#e53935");
+        return;
+      }
+
+      try {
+        showMsg("Opening GH₵5 payment...", "#111");
+
+        const user = window.currentUserData || {};
+        const email = user.email || window.fb?.auth?.currentUser?.email || "";
+
+        if (!email) {
+          showMsg("No email found for this account", "#e53935");
+          return;
+        }
+
+        const res = await fetch("https://pharmagame-payments.calcitoninpay.workers.dev/initialize-payment", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            uid: window.currentFirebaseUID,
+            userID: user.userID || window.currentUID || "",
+            name: user.name || user.username || "",
+            email,
+            amount: DEFAULT_GAME_FEE
+          })
+        });
+
+        const text = await res.text();
+        let data = {};
+        try { data = JSON.parse(text); } catch { data = {}; }
+
+        if (!res.ok || !data.authorization_url) {
+          showMsg(data.message || text || "Payment could not start", "#e53935");
+          return;
+        }
+
+        window.open(data.authorization_url, "_blank", "noopener");
+        showMsg("Payment page opened. Return here after payment ✅", "#00c853");
+      } catch (err) {
+        console.error("Normal payment start failed:", err);
+        showMsg("Payment failed to start", "#e53935");
+      }
     }
 
     function showLogin(delay = 1200) {
@@ -2798,13 +3805,15 @@ startPresenceHeartbeat();
       startLeaderboardListener();
     }
 
-    function adjustedAmountFromMinor(value) {
-      const amount = (Number(value || 0) - 50) / 100;
-      return amount > 0 ? amount : 0;
+    function paymentAmountToCedis(value) {
+      const n = Number(value || 0);
+      if (!n) return 0;
+      // Worker now stores cedis, old records may have pesewas.
+      return n > 100 ? n / 100 : n;
     }
 
     function formatMoneyFromMinor(value) {
-      return "GH₵ " + adjustedAmountFromMinor(value).toFixed(2);
+      return "GH₵ " + paymentAmountToCedis(value).toFixed(2);
     }
 
     function formatPaymentDate(value) {
@@ -2938,6 +3947,8 @@ showDailyBonusPopup();
       document.getElementById("phone").innerHTML = r.phone || "";
       document.getElementById("badge").innerHTML = liveBadge;
       document.getElementById("uid").innerHTML = resolvedUserID;
+      document.getElementById("profileSnapshotEmail").innerHTML =
+  r.email || window.fb?.auth?.currentUser?.email || "-";
       document.getElementById("cards").innerHTML = r.cardsWon ?? 0;
       document.getElementById("avatarImg").src = r.pic || r.photoURL || "https://i.imgur.com/xwcTR5s.png";
       document.getElementById("score").innerHTML = score;
@@ -3295,7 +4306,12 @@ document.getElementById("app").style.display = "none";
     }
 
     function setBottomNavActive(tab) {
-      const map = {home: "bottomHomeBtn", awards: "bottomTrophyBtn", profile: "bottomUserBtn"};
+const map = {
+  home: "bottomHomeBtn",
+  ai: "bottomAIBtn",
+  awards: "bottomTrophyBtn",
+  profile: "bottomUserBtn"
+};
       Object.values(map).forEach((id) => {
         const el = document.getElementById(id);
         if (el) el.classList.remove("active");
@@ -3305,8 +4321,8 @@ document.getElementById("app").style.display = "none";
     }
 
     function switchAppSection(sectionId, navKey) {
-      ["homeSection", "awardsSection", "profileSection"].forEach((id) => {
-        const el = document.getElementById(id);
+["homeSection", "aiSection", "awardsSection", "profileSection", "rxProgressSection"].forEach((id) => {
+      const el = document.getElementById(id);
         if (el) el.classList.toggle("active", id === sectionId);
       });
       setBottomNavActive(navKey);
@@ -3618,6 +4634,10 @@ document.getElementById("app").style.display = "none";
       switchAppSection("homeSection", "home");
     }
 
+    function openAITab() {
+  switchAppSection("aiSection", "ai");
+}
+
     async function openAwardsTab() {
       switchAppSection("awardsSection", "awards");
       refreshSmartHubs(window.currentUserData || {}, window.currentFirebaseUID);
@@ -3797,8 +4817,7 @@ function wrapCanvasText(ctx, text, maxWidth) {
 }
 
     function openPayPortal() {
-      const url = "https://paystack.shop/pay/pharmagame";
-      window.open(url, "_blank", "noopener");
+      startNormalPayment();
     }
 
     function openProfileQuick() {
@@ -3864,6 +4883,307 @@ function closeFirstSetupModal() {
         showMsg(err.message || "Setup failed", "#e53935");
       }
     }
+
+function getSingleAIOutput(btn) {
+  const msg = btn.closest(".aiMsg");
+  const body = msg?.querySelector(".aiMsgBody");
+  return body ? body.innerText.trim() : "";
+}
+
+function downloadSingleAIOutput(btn) {
+  const text = getSingleAIOutput(btn);
+  if (!text) return showMsg("No AI output to download", "#e53935");
+
+  const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+
+  a.href = url;
+  a.download = "pharmaGAME-ai-output.txt";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+
+  showMsg("AI output downloaded ✅", "#00c853");
+}
+
+async function copySingleAIOutput(btn) {
+  const text = getSingleAIOutput(btn);
+  if (!text) return showMsg("No AI output to copy", "#e53935");
+
+  await navigator.clipboard.writeText(text);
+  showMsg("AI output copied ✅", "#00c853");
+}
+
+async function shareSingleAIOutput(btn) {
+  const text = getSingleAIOutput(btn);
+  if (!text) return showMsg("No AI output to share", "#e53935");
+
+  if (navigator.share) {
+    await navigator.share({
+      title: "pharmaGAME Class AI",
+      text
+    });
+  } else {
+    await navigator.clipboard.writeText(text);
+    showMsg("Sharing not supported. Output copied ✅", "#00c853");
+  }
+}
+
+async function getUserRxProgressContext() {
+  try {
+    const user = window.fb.auth.currentUser;
+    if (!user) return "";
+
+    const progressDoc = await window.fb.getDoc(
+      window.fb.doc(window.fb.db, "rxProgress", user.uid)
+    );
+
+    const completed = progressDoc.exists()
+      ? progressDoc.data()
+      : {};
+
+    const coursesSnap = await window.fb.getDocs(
+      window.fb.collection(window.fb.db, "rxCourses")
+    );
+
+    let text = "\n\n=== USER RX PROGRESS ===\n";
+
+    for (const courseDoc of coursesSnap.docs) {
+      const courseId = courseDoc.id;
+      const course = courseDoc.data();
+
+      const topicsSnap = await window.fb.getDocs(
+        window.fb.query(
+          window.fb.collection(window.fb.db, "rxCourses", courseId, "topics"),
+          window.fb.orderBy("order", "asc")
+        )
+      );
+
+      const doneTopics = [];
+      const pendingTopics = [];
+
+      topicsSnap.docs.forEach(topicDoc => {
+        const topic = topicDoc.data();
+
+        const checked =
+          completed?.[courseId]?.[topicDoc.id] === true;
+
+        if (checked) {
+          doneTopics.push(topic.title || topicDoc.id);
+        } else {
+          pendingTopics.push(topic.title || topicDoc.id);
+        }
+      });
+
+      text += `
+COURSE: ${course.title || courseId}
+
+COMPLETED TOPICS:
+${doneTopics.length ? doneTopics.join(", ") : "None"}
+
+PENDING TOPICS:
+${pendingTopics.length ? pendingTopics.join(", ") : "None"}
+
+`;
+    }
+
+    return text;
+
+  } catch (err) {
+    console.error("Rx AI context failed", err);
+    return "";
+  }
+}
+
+async function askClassAI(allowOutsideSources = false) {
+  const questionBox = document.getElementById("aiQuestion");
+  const chatBox = document.getElementById("aiChatBox");
+  const outsideBtn = document.getElementById("outsideSourceBtn");
+
+  if (!questionBox || !chatBox) {
+    showMsg("AI chat layout is missing", "#e53935");
+    return;
+  }
+
+  const q = allowOutsideSources
+  ? (window.lastAIQuestion || "")
+  : questionBox.value.trim();
+  const rxProgressContext = await getUserRxProgressContext();
+
+  if (!q) {
+    showMsg("Ask a question first", "#e53935");
+    return;
+  }
+
+  if (!window.currentFirebaseUID) {
+    showMsg("Login first", "#e53935");
+    return;
+  }
+
+  if (!allowOutsideSources) {
+    addAIMessage("user", q);
+    questionBox.value = "";
+  }
+
+  if (outsideBtn) outsideBtn.style.display = "none";
+
+  const loadingMsg = addAIMessage("bot", "");
+setAITypingBubble(
+  loadingMsg,
+  allowOutsideSources
+    ? "Okayy 🌍 I’m checking beyond the uploaded class sources..."
+    : "Nice question 🧠 I’m searching your uploaded class sources..."
+);
+
+  try {
+    const snap = await window.fb.getDocs(
+      window.fb.query(
+        window.fb.collection(window.fb.db, "classNotes"),
+        window.fb.limit(3)
+      )
+    );
+
+    const sources = snap.docs.map(doc => {
+      const d = doc.data() || {};
+      return {
+        id: doc.id,
+        title: d.title || "Untitled Source",
+        sourceLabel: d.sourceLabel || "",
+        content: d.content || ""
+      };
+    }).filter(s => s.content);
+
+    const res = await fetch("https://pharmagame-class-ai.calcitoninpay.workers.dev", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        question: q,
+        sources,
+        rxProgressContext,
+        allowOutsideSources
+      })
+    });
+
+    const data = await res.json();
+    const answer = data.answer || "No answer returned.";
+
+    loadingMsg.querySelector(".aiMsgBody").innerText = answer;
+
+    if (
+      !allowOutsideSources &&
+      answer.includes("Do you want me to get information from other sources?")
+    ) {
+      if (outsideBtn) outsideBtn.style.display = "block";
+      window.lastAIQuestion = q;
+    }
+
+    chatBox.scrollTop = chatBox.scrollHeight;
+
+  } catch (err) {
+    console.error(err);
+    loadingMsg.querySelector(".aiMsgBody").innerText =
+  "Class AI failed. Check internet, Firestore rules, or Worker URL.";
+  }
+}
+
+function fillAIQuestion(text) {
+  const q = document.getElementById("aiQuestion");
+  if (!q) return;
+  q.value = text;
+  q.focus();
+}
+
+function setAITypingBubble(msgEl, text) {
+  const body = msgEl.querySelector(".aiMsgBody");
+  if (!body) return;
+
+  body.innerHTML = `
+    <div>${text}</div>
+    <div class="aiTypingDots" style="margin-top:8px;">
+      <span></span><span></span><span></span>
+    </div>
+  `;
+}
+
+function getAIChatText() {
+  const msgs = document.querySelectorAll("#aiChatBox .aiMsg");
+  return Array.from(msgs).map(m => {
+    const isUser = m.classList.contains("user");
+    return (isUser ? "User: " : "Rx30 Class AI: ") + m.innerText.trim();
+  }).join("\n\n");
+}
+
+function downloadAIChat() {
+  const text = getAIChatText();
+  if (!text.trim()) return showMsg("No AI chat to download", "#e53935");
+
+  const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+
+  a.href = url;
+  a.download = "pharmaGAME-class-ai-chat.txt";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+
+  showMsg("AI chat downloaded ✅", "#00c853");
+}
+
+async function copyAIChat() {
+  const text = getAIChatText();
+  if (!text.trim()) return showMsg("No AI chat to copy", "#e53935");
+
+  await navigator.clipboard.writeText(text);
+  showMsg("AI chat copied ✅", "#00c853");
+}
+
+async function shareAIChat() {
+  const text = getAIChatText();
+  if (!text.trim()) return showMsg("No AI chat to share", "#e53935");
+
+  if (navigator.share) {
+    await navigator.share({
+      title: "pharmaGAME Class AI",
+      text
+    });
+  } else {
+    await navigator.clipboard.writeText(text);
+    showMsg("Sharing not supported. Chat copied ✅", "#00c853");
+  }
+}
+
+function addAIMessage(type, text) {
+  const chatBox = document.getElementById("aiChatBox");
+  const msg = document.createElement("div");
+  msg.className = "aiMsg " + type;
+
+  const body = document.createElement("div");
+  body.className = "aiMsgBody";
+  body.innerText = text || "";
+  msg.appendChild(body);
+
+  if (type === "bot") {
+    const actions = document.createElement("div");
+    actions.className = "aiMsgActions";
+    actions.innerHTML = `
+      <button onclick="downloadSingleAIOutput(this)">⬇ Download</button>
+      <button onclick="copySingleAIOutput(this)">📋 Copy</button>
+      <button onclick="shareSingleAIOutput(this)">📤 Share</button>
+    `;
+    msg.appendChild(actions);
+  }
+
+  chatBox.appendChild(msg);
+  chatBox.scrollTo({ top: chatBox.scrollHeight, behavior: "smooth" });
+  return msg;
+}
+
 
     async function refreshAdminScreenLive() {
   try {
@@ -3958,6 +5278,8 @@ async function preloadAdminData() {
           <div class="sideItem" data-section="questions" onclick="openSection(event,'questions')">Questions</div>
           <div class="sideItem" data-section="notifications" onclick="openSection(event,'notifications')">Notifications</div>
           <div class="sideItem" data-section="anonymous" onclick="openSection(event,'anonymous')">Anonymous</div>
+          <div class="sideItem" data-section="classai" onclick="openSection(event,'classai')">Class AI</div>
+          <div class="sideItem" data-section="rxprogress" onclick="openSection(event,'rxprogress')">Rx Progress</div>
           <div class="sideItem" data-section="rules" onclick="openSection(event,'rules')">Rules</div>
           <div class="sideItem" data-section="payments" onclick="openSection(event,'payments')">Payments</div>
           <div class="sideItem" data-section="finalwinners" onclick="openSection(event,'finalwinners')">Final Winners</div>
@@ -4117,6 +5439,48 @@ async function preloadAdminData() {
   </div>
 </div>
 
+<div id="adminClassAI" class="adminPage">
+  <h3>Class AI Sources</h3>
+  <div class="adminMini">Paste class notes, slide text, or handout text here. Students’ AI answers will come from these sources.</div>
+
+  <input id="classAiTitle" class="field" placeholder="Source title e.g. Antimicrobial Slides" />
+  <input id="classAiSourceLabel" class="field" placeholder="Source label e.g. Slide 4 / Section 2" />
+  <input id="classAiEditId" type="hidden" />
+  <textarea id="classAiContent" class="field" style="min-height:180px" placeholder="Paste class notes here..."></textarea>
+
+  <div class="inlineActions">
+<button id="classAiSaveBtn" class="btn" style="width:auto;padding:16px 18px;margin-top:0" onclick="saveClassAINote()">Save Source</button>
+    <button class="btn secondary" style="width:auto;padding:16px 18px;margin-top:0" onclick="clearClassAIForm()">Clear</button>
+    <button class="btn secondary" style="width:auto;padding:16px 18px;margin-top:0" onclick="loadClassAINotesAdmin()">Refresh</button>
+  </div>
+
+  <div class="adminSection" style="margin-top:14px;">
+    <h3 style="margin-top:0;">Saved Sources</h3>
+    <div id="classAiNotesList" class="classAiFileGrid"></div>
+  </div>
+</div>
+
+<div id="adminRxprogress" class="adminPage">
+  <h3>Rx Progress Manager</h3>
+  <div class="adminMini">Create courses and add treated lecture topics for users to tick.</div>
+
+  <input id="rxAdminCourseId" class="field" placeholder="Course ID e.g pharmacognosy">
+  <input id="rxAdminCourseTitle" class="field" placeholder="Course title e.g Pharmacognosy">
+
+  <button class="btn" onclick="saveRxCourse()">Save Course</button>
+
+  <hr style="margin:18px 0;border:none;border-top:1px solid #eee">
+
+  <select id="rxAdminCourseSelect" class="field"></select>
+  <input id="rxAdminTopicId" class="field" placeholder="Topic ID e.g tannins">
+  <input id="rxAdminTopicTitle" class="field" placeholder="Topic title e.g Tannins">
+  <input id="rxAdminTopicOrder" class="field" type="number" placeholder="Order e.g 1">
+
+  <button class="btn" onclick="saveRxTopic()">Add Topic</button>
+
+  <div id="rxAdminList" class="paymentsList" style="margin-top:16px;"></div>
+</div>
+
 <div id="adminRulesPage" class="adminPage">
           <h3>Game Rules</h3>
           <textarea id="adminRules" class="field" style="min-height:160px" placeholder="Write game rules..."></textarea>
@@ -4176,7 +5540,21 @@ async function preloadAdminData() {
           <div class="adminMini" style="margin-top:12px;">Resets score, rank, cards won, medals, payment status and leaderboard back to zero, while keeping each player’s name, username, user ID, email, phone and login.</div>
           <button class="btn" style="margin-top:14px;background:#0f9d58;color:#fff" onclick="safeResetGameClearExtras()">Safe Reset Game • Clear Extras</button>
           <div class="adminMini" style="margin-top:12px;">Same reset as above, but also clears optional extras like bio, profile picture and pending in-game identity polish. Accounts still remain active and usable.</div>
-        </div>
+        
+          <div class="adminSection" style="margin-top:14px;">
+  <h3>Owner Admin Manager</h3>
+  <div class="adminMini">Only owner can add admins or update admin details.</div>
+
+  <input id="newAdminUserID" class="field" placeholder="User ID to make admin e.g. PG001">
+  <button class="btn" onclick="makeUserAdmin()">Make Admin</button>
+
+  <div class="adminMini" style="margin-top:14px;">Existing Admins</div>
+  <button class="btn secondary" onclick="loadExistingAdmins()">Refresh Admins</button>
+  <div id="existingAdminsList" class="userManagerList"></div>
+</div>
+
+        
+          </div>
 
         <div id="adminMaintenance" class="adminPage">
   <h3>Maintenance Mode</h3>
@@ -4194,7 +5572,9 @@ async function preloadAdminData() {
 <button class="btn" style="background:#111;color:#fff" onclick="checkForAppUpdate()">
   Check Update 🔄
 </button>
-  </div>
+  
+</div>
+
         <button class="btn danger" onclick="logout()">Logout Admin</button>
       `;
       // reuse existing payments markup by replacing placeholder
@@ -4263,12 +5643,14 @@ preloadAdminData().then(() => {
         questions: "adminQuestions",
         notifications: "adminNotifications",
         anonymous: "adminAnonymous",
+        classai: "adminClassAI",
         rules: "adminRulesPage",
         payments: "adminPayments",
         finalwinners: "adminFinalWinners",
         specialpayments: "adminSpecialPayments",
        system: "adminSystem",
-maintenance: "adminMaintenance" 
+maintenance: "adminMaintenance",
+rxprogress: "adminRxprogress"
       };
       const page = document.getElementById(map[section]);
       if (page) page.classList.add("active");
@@ -4286,12 +5668,20 @@ maintenance: "adminMaintenance"
   renderAdminAwardsLeaderboard();
 }
 
+if (section === "rxprogress") {
+  loadRxAdminManager();
+}
+
 if (section === "users") {
   loadAdminUsersManager();
 }
       if (section === "questions") {
         loadAdminQuestions();
       }
+if (section === "classai") {
+  loadClassAINotesAdmin();
+}
+
       if (section === "notifications") {
   loadAdminNotifications();
 }
@@ -4316,6 +5706,11 @@ if (section === "system") {
 
 if (section === "maintenance") {
   loadMaintenanceModeAdmin();
+}
+
+if (section === "system") {
+  updateSystemLockUI();
+  if (isSystemOwner()) loadExistingAdmins();
 }
 
 closeSidebar();
@@ -4465,6 +5860,15 @@ async function clearAllAnonymousMessages() {
   }
 }
 
+function adjustedAmountFromMinor(value) {
+  const n = Number(value || 0);
+
+  // If old Paystack amount was stored in pesewas, convert to cedis.
+  if (n > 100) return n / 100;
+
+  // If new Worker stores already in cedis, keep it.
+  return n;
+}
 
     function formatMoney(amount) {
       return "GH₵ " + Number(amount || 0).toFixed(2);
@@ -5297,6 +6701,335 @@ window.adminScreenReady = false;
       }
     }
 
+function editClassAINote(noteId, title, sourceLabel, content) {
+  document.getElementById("classAiEditId").value = noteId;
+  document.getElementById("classAiTitle").value = title || "";
+  document.getElementById("classAiSourceLabel").value = sourceLabel || "";
+  document.getElementById("classAiContent").value = content || "";
+
+  const btn = document.getElementById("classAiSaveBtn");
+  if (btn) btn.textContent = "Update Source";
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function clearClassAIForm() {
+  document.getElementById("classAiEditId").value = "";
+  document.getElementById("classAiTitle").value = "";
+  document.getElementById("classAiSourceLabel").value = "";
+  document.getElementById("classAiContent").value = "";
+
+  const btn = document.getElementById("classAiSaveBtn");
+  if (btn) btn.textContent = "Save Source";
+}
+
+async function saveClassAINote() {
+  if (!window.currentUserData?.admin) {
+    showMsg("Only admin can save Class AI sources", "#e53935");
+    return;
+  }
+
+  const editId = document.getElementById("classAiEditId")?.value || "";
+  const title = document.getElementById("classAiTitle").value.trim();
+  const sourceLabel = document.getElementById("classAiSourceLabel").value.trim();
+  const content = document.getElementById("classAiContent").value.trim();
+
+  if (!title) return showMsg("Enter source title", "#e53935");
+  if (!content) return showMsg("Paste class note content", "#e53935");
+
+  try {
+    const payload = {
+      title,
+      sourceLabel,
+      content,
+      updatedBy: window.currentFirebaseUID || "",
+      updatedByName: window.currentUserData?.name || "Admin",
+      updatedAt: window.fb.serverTimestamp(),
+      updatedAtMs: Date.now()
+    };
+
+    if (editId) {
+      await window.fb.setDoc(
+        window.fb.doc(window.fb.db, "classNotes", editId),
+        payload,
+        { merge: true }
+      );
+      showMsg("Class AI source updated ✅", "#00c853");
+    } else {
+      await window.fb.addDoc(window.fb.collection(window.fb.db, "classNotes"), {
+        ...payload,
+        createdBy: window.currentFirebaseUID || "",
+        createdByName: window.currentUserData?.name || "Admin",
+        createdAt: window.fb.serverTimestamp(),
+        createdAtMs: Date.now()
+      });
+      showMsg("Class AI source saved ✅", "#00c853");
+    }
+
+    clearClassAIForm();
+    await loadClassAINotesAdmin();
+
+  } catch (err) {
+    console.error(err);
+    showMsg("Failed to save Class AI source", "#e53935");
+  }
+}
+
+async function loadClassAINotesAdmin() {
+  const box = document.getElementById("classAiNotesList");
+  if (!box) return;
+
+  box.innerHTML = '<div class="adminMini">Loading Class AI sources...</div>';
+
+  try {
+    const snap = await window.fb.getDocs(
+      window.fb.query(
+        window.fb.collection(window.fb.db, "classNotes"),
+        window.fb.orderBy("createdAtMs", "desc"),
+        window.fb.limit(50)
+      )
+    );
+
+    box.innerHTML = "";
+
+    if (snap.empty) {
+      box.innerHTML = '<div class="adminMini">No Class AI sources saved yet.</div>';
+      return;
+    }
+
+    snap.forEach(docSnap => {
+      const d = docSnap.data() || {};
+      const row = document.createElement("div");
+      row.className = "notificationRow";
+      row.className = "classAiFileCard";
+row.innerHTML = `
+  <div class="classAiFileIcon">📁</div>
+  <div class="classAiFileTitle">${escapeHtml(d.title || "Untitled Source")}</div>
+  <div class="classAiFileMeta">
+    ${escapeHtml(d.sourceLabel || "No source label")}<br>
+    ${formatDateSmart(d.createdAt || d.createdAtMs)}
+  </div>
+  <div class="classAiFilePreview">
+    ${escapeHtml(String(d.content || "").slice(0, 180))}${String(d.content || "").length > 180 ? "..." : ""}
+  </div>
+  <div class="classAiFileActions">
+    <button class="miniActionBtn edit" onclick='editClassAINote(
+      "${docSnap.id}",
+      ${JSON.stringify(d.title || "")},
+      ${JSON.stringify(d.sourceLabel || "")},
+      ${JSON.stringify(d.content || "")}
+    )'>Edit</button>
+
+    <button class="miniActionBtn delete" onclick="deleteClassAINote('${docSnap.id}')">Delete</button>
+  </div>
+`;
+      box.appendChild(row);
+    });
+
+  } catch (err) {
+    console.error(err);
+    box.innerHTML = '<div class="adminMini">Failed to load Class AI sources.</div>';
+  }
+}
+
+async function deleteClassAINote(noteId) {
+  if (!window.currentUserData?.admin) {
+    showMsg("Only admin can delete Class AI sources", "#e53935");
+    return;
+  }
+
+  const ok = confirm("Delete this Class AI source?");
+  if (!ok) return;
+
+  try {
+    await window.fb.deleteDoc(window.fb.doc(window.fb.db, "classNotes", noteId));
+    showMsg("Class AI source deleted ✅", "#00c853");
+    await loadClassAINotesAdmin();
+  } catch (err) {
+    console.error(err);
+    showMsg("Failed to delete Class AI source", "#e53935");
+  }
+}
+
+async function makeUserAdmin() {
+  if (!isSystemOwner()) return showMsg("Only owner can add admins", "#e53935");
+
+  const userID = document.getElementById("newAdminUserID").value.trim().toLowerCase();
+  if (!userID) return showMsg("Enter user ID", "#e53935");
+
+  try {
+    const mapSnap = await window.fb.getDoc(window.fb.doc(window.fb.db, "userIds", userID));
+    if (!mapSnap.exists()) return showMsg("User ID not found", "#e53935");
+
+    const uid = mapSnap.data().uid;
+    if (!uid) return showMsg("UID missing for this user", "#e53935");
+
+    await window.fb.setDoc(window.fb.doc(window.fb.db, "users", uid), {
+      admin: true,
+      role: "admin",
+      updatedAt: window.fb.serverTimestamp()
+    }, { merge: true });
+
+    showMsg("Admin added ✅", "#00c853");
+    document.getElementById("newAdminUserID").value = "";
+    loadExistingAdmins();
+
+  } catch (err) {
+    console.error(err);
+    showMsg("Failed to add admin", "#e53935");
+  }
+}
+
+async function loadExistingAdmins() {
+  if (!isSystemOwner()) return showMsg("Only owner can view admins", "#e53935");
+
+  const box = document.getElementById("existingAdminsList");
+  if (!box) return;
+
+  box.innerHTML = '<div class="adminMini">Loading admins...</div>';
+
+  try {
+    const snap = await window.fb.getDocs(window.fb.collection(window.fb.db, "users"));
+
+    const admins = snap.docs
+      .map(d => ({ uid: d.id, ...d.data() }))
+      .filter(u => u.admin === true || u.role === "admin" || u.isBoss === true);
+
+    box.innerHTML = "";
+
+    if (!admins.length) {
+      box.innerHTML = '<div class="adminMini">No admins found.</div>';
+      return;
+    }
+
+    admins.forEach(u => {
+      const row = document.createElement("div");
+      row.className = "userManagerRow";
+
+      row.innerHTML = `
+        <div class="userManagerMain">
+          <div class="userManagerName">${u.name || u.username || u.userID || "Unknown Admin"}</div>
+          <div class="userManagerMeta">
+            User ID: ${u.userID || "-"}<br>
+            Username: ${u.username || "-"}<br>
+            Email: ${u.email || "-"}
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <button class="miniActionBtn view" onclick="editExistingAdmin('${u.uid}')">Edit</button>
+          <button class="miniActionBtn delete" onclick="removeAdminRole('${u.uid}')">Remove</button>
+        </div>
+      `;
+
+      box.appendChild(row);
+    });
+
+  } catch (err) {
+    console.error(err);
+    box.innerHTML = '<div class="adminMini">Failed to load admins.</div>';
+  }
+}
+
+async function editExistingAdmin(uid) {
+  if (!isSystemOwner()) return showMsg("Only owner can edit admins", "#e53935");
+
+  const snap = await window.fb.getDoc(window.fb.doc(window.fb.db, "users", uid));
+  if (!snap.exists()) return showMsg("Admin not found", "#e53935");
+
+  const u = snap.data() || {};
+
+  const name = prompt("Name:", u.name || "");
+  if (name === null) return;
+
+  const phone = prompt("Phone:", u.phone || "");
+  if (phone === null) return;
+
+  const username = prompt("Username:", u.username || "");
+  if (username === null) return;
+
+  const userID = prompt("User ID:", u.userID || "");
+  if (userID === null) return;
+
+  const email = prompt("Email shown in profile only:", u.email || "");
+  if (email === null) return;
+
+  const oldUsername = String(u.username || "").trim().toLowerCase();
+  const oldUserID = String(u.userID || "").trim().toLowerCase();
+
+  const newUsername = String(username || "").trim().toLowerCase();
+  const newUserID = String(userID || "").trim().toLowerCase();
+  const newEmail = String(email || "").trim().toLowerCase();
+
+  const batch = window.fb.writeBatch(window.fb.db);
+
+  batch.set(window.fb.doc(window.fb.db, "users", uid), {
+    name: name.trim(),
+    phone: phone.trim(),
+    username: newUsername,
+    userID: newUserID,
+    email: newEmail,
+    admin: true,
+    role: "admin",
+    updatedAt: window.fb.serverTimestamp()
+  }, { merge: true });
+
+  if (oldUsername && oldUsername !== newUsername) {
+    batch.delete(window.fb.doc(window.fb.db, "usernames", oldUsername));
+  }
+
+  if (oldUserID && oldUserID !== newUserID) {
+    batch.delete(window.fb.doc(window.fb.db, "userIds", oldUserID));
+  }
+
+  if (newUsername) {
+    batch.set(window.fb.doc(window.fb.db, "usernames", newUsername), {
+      uid,
+      email: newEmail,
+      username: newUsername,
+      userID: newUserID,
+      name: name.trim(),
+      updatedAtMs: Date.now()
+    }, { merge: true });
+  }
+
+  if (newUserID) {
+    batch.set(window.fb.doc(window.fb.db, "userIds", newUserID), {
+      uid,
+      email: newEmail,
+      username: newUsername,
+      userID: newUserID,
+      name: name.trim(),
+      updatedAtMs: Date.now()
+    }, { merge: true });
+  }
+
+  await batch.commit();
+
+  showMsg("Admin details updated ✅", "#00c853");
+  loadExistingAdmins();
+}
+
+async function removeAdminRole(uid) {
+  if (!isSystemOwner()) return showMsg("Only owner can remove admins", "#e53935");
+
+  if (uid === window.currentFirebaseUID) {
+    return showMsg("Owner cannot remove self", "#e53935");
+  }
+
+  const ok = confirm("Remove this user's admin access?");
+  if (!ok) return;
+
+  await window.fb.setDoc(window.fb.doc(window.fb.db, "users", uid), {
+    admin: false,
+    role: "user",
+    isBoss: false,
+    updatedAt: window.fb.serverTimestamp()
+  }, { merge: true });
+
+  showMsg("Admin access removed ✅", "#00c853");
+  loadExistingAdmins();
+}
+
     function getFilteredAdminPayments() {
       const q = String(document.getElementById("adminPaymentSearch")?.value || "").trim().toLowerCase();
       const statusFilter = window.adminPaymentFilter || "all";
@@ -5472,40 +7205,70 @@ window.adminScreenReady = false;
     }
 
     async function safeResetPayments() {
-  if (!isSystemOwner()) return showMsg("Only the owner can use this", "#e53935");
+  if (!isSystemOwner()) {
+    return showMsg("Only the owner can reset payments", "#e53935");
+  }
+
+  const ok = confirm("Reset all users to unpaid for a new game?");
+  if (!ok) return;
 
   try {
-    const ok = confirm("Safe reset all current payment status for the new game?");
-    if (!ok) return;
+    showMsg("Resetting payments...", "#111");
 
-    const ownerCode = prompt("Enter owner reset code");
-    if (!ownerCode) return showMsg("Reset cancelled", "#e53935");
+    const usersSnap = await window.fb.getDocs(
+      window.fb.collection(window.fb.db, "users")
+    );
 
-    const res = await fetch("https://pharmagame-payments.calcitoninpay.workers.dev/reset-payments", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        ownerCode
-      })
-    });
+    let batch = window.fb.writeBatch(window.fb.db);
+    let count = 0;
+    let total = 0;
 
-    const data = await res.json().catch(() => ({}));
+    for (const docSnap of usersSnap.docs) {
+      batch.set(
+        window.fb.doc(window.fb.db, "users", docSnap.id),
+        {
+          paymentStatus: "unpaid",
+          lastPaymentReference: "",
+          lastPaymentAmount: 0,
+          lastPaidAt: "",
+          updatedAt: window.fb.serverTimestamp()
+        },
+        { merge: true }
+      );
 
-    if (!res.ok) {
-      return showMsg(data.message || "Reset failed", "#e53935");
+      count++;
+      total++;
+
+      if (count === 450) {
+        await batch.commit();
+        batch = window.fb.writeBatch(window.fb.db);
+        count = 0;
+      }
     }
 
-    showMsg("Payments reset successfully ✅", "#00c853");
+    if (count > 0) await batch.commit();
+
+    await window.fb.addDoc(window.fb.collection(window.fb.db, "paymentResets"), {
+      resetAt: window.fb.serverTimestamp(),
+      resetAtMs: Date.now(),
+      mode: "frontend_firestore_reset",
+      resetBy: window.currentFirebaseUID || "",
+      totalUsers: total
+    });
+
+    showMsg(`Payments reset successfully ✅ ${total} users`, "#00c853");
 
     if (typeof loadAdminPaymentsDashboard === "function") {
       await loadAdminPaymentsDashboard();
     }
 
+    if (typeof loadAdminDashboardSummary === "function") {
+      await loadAdminDashboardSummary();
+    }
+
   } catch (err) {
-    console.error(err);
-    showMsg("Reset failed", "#e53935");
+    console.error("Safe reset failed:", err);
+    showMsg("Safe reset failed", "#e53935");
   }
 }
 
@@ -6399,6 +8162,58 @@ function toggleRecentAwardsPanel() {
   }
 }
 
+function getSingleAIOutput(btn) {
+  const msg = btn.closest(".aiMsg");
+  if (!msg) return "";
+
+  const clone = msg.cloneNode(true);
+  const actions = clone.querySelector(".aiMsgActions");
+  if (actions) actions.remove();
+
+  return clone.innerText.trim();
+}
+
+function downloadSingleAIOutput(btn) {
+  const text = getSingleAIOutput(btn);
+  if (!text) return showMsg("No AI output to download", "#e53935");
+
+  const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+
+  a.href = url;
+  a.download = "pharmaGAME-ai-output.txt";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+
+  showMsg("AI output downloaded ✅", "#00c853");
+}
+
+async function copySingleAIOutput(btn) {
+  const text = getSingleAIOutput(btn);
+  if (!text) return showMsg("No AI output to copy", "#e53935");
+
+  await navigator.clipboard.writeText(text);
+  showMsg("AI output copied ✅", "#00c853");
+}
+
+async function shareSingleAIOutput(btn) {
+  const text = getSingleAIOutput(btn);
+  if (!text) return showMsg("No AI output to share", "#e53935");
+
+  if (navigator.share) {
+    await navigator.share({
+      title: "pharmaGAME Class AI",
+      text
+    });
+  } else {
+    await navigator.clipboard.writeText(text);
+    showMsg("Sharing not supported. Output copied ✅", "#00c853");
+  }
+}
+
 async function loadRecentAwardsList() {
   const box = document.getElementById("recentAwardsList");
   if (!box) return;
@@ -7078,6 +8893,133 @@ function togglePasswordEye(inputId, btn){
     };
 
     console.log("Firebase Connected ✅");
+    window.rxProgressCache = {};
+
+window.openRxProgress = async function(){
+  switchAppSection("rxProgressSection", "profile");
+  await loadRxProgress();
+}
+
+window.closeRxProgress = function(){
+  document.getElementById("rxProgressModal").style.display = "none";
+}
+
+window.loadRxProgress = async function(){
+  const user = window.fb.auth.currentUser;
+  if(!user){
+    showMsg("Login required", "#e53935");
+    return;
+  }
+
+  const box = document.getElementById("rxCoursesBox");
+  box.innerHTML = "Loading Rx Progress...";
+
+  const progressRef = doc(window.fb.db, "rxProgress", user.uid);
+  const progressSnap = await getDoc(progressRef);
+  const progressData = progressSnap.exists() ? progressSnap.data() : {};
+
+  const coursesSnap = await getDocs(collection(window.fb.db, "rxCourses"));
+
+  let html = "";
+  let totalTopicsAll = 0;
+  let doneTopicsAll = 0;
+
+  for(const courseDoc of coursesSnap.docs){
+    const course = courseDoc.data();
+    const courseId = courseDoc.id;
+
+    const topicsSnap = await getDocs(
+      query(collection(window.fb.db, "rxCourses", courseId, "topics"), orderBy("order", "asc"))
+    );
+
+    const completed = progressData[courseId] || {};
+    const total = topicsSnap.size;
+    const done = topicsSnap.docs.filter(t => completed[t.id] === true).length;
+    const percent = total ? Math.round((done / total) * 100) : 0;
+
+    totalTopicsAll += total;
+    doneTopicsAll += done;
+
+    html += `
+  <div class="rxCourseCard" id="rx-course-${courseId}">
+    <div class="rxCourseTop">
+      <div class="rxCourseIcon">📚</div>
+
+      <div class="rxCourseInfo">
+        <div class="rxCourseTitle">${course.title || courseId}</div>
+        <div class="rxCourseMeta">${total} topics • ${done} completed • ${total - done} pending</div>
+      </div>
+
+      <div class="rxPercent" style="--rxDeg:${percent * 3.6}deg;">
+        <span>${percent}%</span>
+      </div>
+    </div>
+
+    <div class="rxBar">
+      <div class="rxFill" style="width:${percent}%"></div>
+    </div>
+
+    <button class="rxOpenBtn" onclick="toggleRxCourseOpen('${courseId}')">
+      <span>View topics</span>
+      <span>⌄</span>
+    </button>
+
+    <div class="rxTopicsWrap">
+`;
+
+    topicsSnap.docs.forEach(topicDoc => {
+      const topic = topicDoc.data();
+      const checked = completed[topicDoc.id] === true ? "checked" : "";
+
+      html += `
+        <label class="rxTopic">
+          <input type="checkbox"
+            ${checked}
+            onchange="toggleRxTopic('${courseId}','${topicDoc.id}',this.checked)">
+          <span>${topic.title || topicDoc.id}</span>
+        </label>
+      `;
+    });
+
+    html += `
+        </details>
+      </div>
+    `;
+  }
+
+  box.innerHTML = html || "No courses posted yet.";
+
+  const overall = totalTopicsAll ? Math.round((doneTopicsAll / totalTopicsAll) * 100) : 0;
+
+const mini = document.getElementById("rxProgressMini");
+if(mini) mini.innerText = overall + "%";
+
+const hero = document.getElementById("rxHeroPercent");
+if(hero) hero.innerText = overall + "%";
+}
+
+window.toggleRxCourseOpen = function(courseId){
+  const card = document.getElementById("rx-course-" + courseId);
+  if(card) card.classList.toggle("open");
+};
+
+window.toggleRxTopic = async function(courseId, topicId, checked){
+  const user = window.fb.auth.currentUser;
+  if(!user) return;
+
+  const progressRef = doc(window.fb.db, "rxProgress", user.uid);
+  const snap = await getDoc(progressRef);
+  const data = snap.exists() ? snap.data() : {};
+
+  if(!data[courseId]) data[courseId] = {};
+  data[courseId][topicId] = checked;
+
+  await setDoc(progressRef, data, { merge:true });
+
+  showMsg(checked ? "Marked as read ✅" : "Unticked", checked ? "#00c853" : "#111");
+
+  await loadRxProgress();
+}
   </script>
 
 <script>
@@ -7117,6 +9059,24 @@ window.addEventListener("online", updateOfflineBanner);
 window.addEventListener("offline", updateOfflineBanner);
 updateOfflineBanner();
 </script>
+
+<div id="rxProgressModal" class="modal">
+  <div class="modalCard rxModalCard">
+
+    <button onclick="closeRxProgress()" 
+      style="position:absolute;top:15px;right:15px;width:45px;height:45px;border-radius:50%;background:#eee;">
+      ✕
+    </button>
+
+    <h2>💊 Rx Progress</h2>
+    <p style="text-align:center;color:#120101;margin-top:-5px;">
+      Track your lectures, slides and class coverage
+    </p>
+
+    <div id="rxCoursesBox"></div>
+
+  </div>
+</div>
 
  </body>
 </html>

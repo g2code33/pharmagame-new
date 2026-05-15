@@ -67,9 +67,21 @@ service cloud.firestore {
     }
 
     match /payments/{docId} {
-      allow read: if signedIn();
-      allow write: if isAdmin();
-    }
+  allow get: if signedIn();
+  allow list: if isAdmin();
+  allow write: if isAdmin();
+}
+
+match /paymentResets/{docId} {
+  allow get, list: if isAdmin();
+  allow write: if isAdmin();
+}
+
+match /users/{uid} {
+  allow read: if signedIn();
+  allow create, delete: if isAdmin();
+  allow update: if isAdmin() || isSelf(uid);
+}
 
     match /specialPayments/{docId} {
       allow read: if signedIn();
@@ -161,5 +173,32 @@ match /leaderboard/{uid} {
   allow read: if signedIn();
   allow write: if isAdmin() || isSelf(uid);
 }
+
+match /webhookLogs/{docId} {
+  allow get, list: if isAdmin();
+  allow write: if isAdmin();
+}
+
+match /users/{uid} {
+  allow read: if signedIn();
+  allow create, delete: if isAdmin();
+  allow update: if isAdmin() || isSelf(uid);
+}
+
+match /userIds/{userId} {
+  allow get, list: if signedIn();
+  allow create, update, delete: if isAdmin();
+}
+
+match /leaderboard/{uid} {
+  allow read: if signedIn();
+  allow write: if isAdmin() || isSelf(uid);
+}
+
+match /awards/{docId} {
+  allow read: if signedIn();
+  allow create, update, delete: if isAdmin();
+}
+
   }
 }
