@@ -1805,6 +1805,485 @@ html, body{
   box-shadow:0 10px 24px rgba(0,0,0,.08);
 }
 
+.rxActionRow{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin:0 0 16px;
+}
+
+.rxActionRow button{
+  border:none;
+  border-radius:18px;
+  padding:14px 12px;
+  font-weight:1000;
+  background:#fff;
+  color:#123727;
+  box-shadow:0 10px 24px rgba(0,0,0,.08);
+}
+.rxActionRow{
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  gap:10px;
+  margin:0 0 16px;
+}
+.rxAdminEditBtn{
+  border:none;
+  background:#00c853;
+  color:white;
+  padding:8px 12px;
+  border-radius:12px;
+  font-weight:900;
+}
+
+.drugTrackerCard{
+  background:
+    linear-gradient(rgba(0,0,0,.45), rgba(0,0,0,.72)),
+    url("https://img.icons8.com/fluency/512/pill.png") center/cover no-repeat !important;
+  border:1px solid rgba(255,255,255,.14);
+  box-shadow:0 14px 34px rgba(0,0,0,.22);
+}
+
+#drugTrackerSection{
+  padding:82px 14px 120px;
+  min-height:calc(100vh - 72px);
+  background:linear-gradient(180deg,#fff8f4,#f4f7f6);
+}
+
+.drugPageHeader{
+  position:fixed;
+  top:72px;
+  left:50%;
+  transform:translateX(-50%);
+  width:100%;
+  max-width:480px;
+  z-index:950;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  background:#fff8f4;
+  padding:12px 14px;
+  box-shadow:0 10px 24px rgba(0,0,0,.08);
+}
+
+.drugBackBtn{
+  width:46px;
+  height:46px;
+  border:none;
+  border-radius:50%;
+  background:#111;
+  color:#fff;
+  font-size:24px;
+  font-weight:900;
+}
+
+.drugPageHeader h2{
+  margin:0;
+  font-size:26px;
+  font-weight:1000;
+  color:#3a2114;
+}
+
+.drugPageHeader p{
+  margin:4px 0 0;
+  font-size:13px;
+  color:#6f625b;
+}
+
+.drugHero{
+  margin:8px 0 18px;
+  padding:22px;
+  border-radius:30px;
+  color:#fff;
+  background:
+    radial-gradient(circle at top right,rgba(255,214,0,.35),transparent 35%),
+    linear-gradient(135deg,#2b1208,#ff7043,#00c853);
+  box-shadow:0 18px 40px rgba(255,112,67,.28);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.drugHeroTitle{
+  font-size:21px;
+  font-weight:1000;
+}
+
+.drugHeroSub{
+  margin-top:5px;
+  font-size:13px;
+  opacity:.9;
+  line-height:1.4;
+}
+
+#drugHeroPercent{
+  min-width:92px;
+  height:92px;
+  border-radius:50%;
+  background:rgba(255,255,255,.18);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:30px;
+  font-weight:1000;
+  border:3px solid rgba(255,255,255,.45);
+}
+
+.drugActionRow{
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  gap:10px;
+  margin:0 0 16px;
+}
+
+.drugActionRow button{
+  border:none;
+  border-radius:18px;
+  padding:14px 10px;
+  font-weight:1000;
+  background:#fff;
+  color:#3a2114;
+  box-shadow:0 10px 24px rgba(0,0,0,.08);
+}
+
+#drugCoursesBox{
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+}
+
+.drugCourseCard{
+  background:#fff;
+  border-radius:28px;
+  padding:16px;
+  box-shadow:0 14px 34px rgba(0,0,0,.08);
+  border:1px solid rgba(255,112,67,.12);
+}
+
+.drugCourseTop{
+  display:grid;
+  grid-template-columns:52px 1fr 64px;
+  align-items:center;
+  gap:12px;
+}
+
+.drugCourseIcon{
+  width:52px;
+  height:52px;
+  border-radius:18px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:linear-gradient(135deg,#fff1e9,#e9f7ef);
+  font-size:27px;
+}
+
+.drugCourseTitle{
+  font-size:18px;
+  font-weight:1000;
+  color:#3a2114;
+}
+
+.drugCourseMeta{
+  font-size:12px;
+  color:#6f625b;
+  margin-top:4px;
+  font-weight:700;
+}
+
+.drugPercent{
+  font-size:15px;
+  font-weight:1000;
+  color:#3a2114;
+  text-align:right;
+}
+
+.drugBar{
+  height:12px;
+  background:#f3eee9;
+  border-radius:999px;
+  overflow:hidden;
+  margin:14px 0 10px;
+}
+
+.drugFill{
+  height:100%;
+  border-radius:999px;
+  background:linear-gradient(90deg,#ff7043,#ffd600,#00c853);
+  transition:.35s;
+}
+
+.drugItem{
+  padding:14px;
+  border-radius:20px;
+  background:#fffaf7;
+  border:1px solid #f1e5df;
+  margin-top:10px;
+}
+
+.drugItemTop{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  align-items:flex-start;
+}
+
+.drugName{
+  font-size:16px;
+  font-weight:1000;
+  color:#3a2114;
+}
+
+.drugClass{
+  font-size:12px;
+  color:#7b6b63;
+  font-weight:800;
+  margin-top:4px;
+}
+
+.drugNote{
+  margin-top:10px;
+  font-size:13px;
+  color:#3d342e;
+  line-height:1.5;
+}
+
+.drugItemActions{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-top:12px;
+}
+
+.drugItemActions button,
+.drugItemActions a{
+  border:none;
+  text-decoration:none;
+  border-radius:999px;
+  padding:10px 12px;
+  font-size:12px;
+  font-weight:900;
+  background:#e9f7ef;
+  color:#0f6d42;
+}
+
+.drugStatus{
+  min-width:40px;
+  height:40px;
+  border-radius:50%;
+  border:none;
+  font-size:20px;
+  background:#fdeceb;
+}
+
+.drugStatus.done{
+  background:#e7f7ed;
+}
+
+.drugOpenBtn{
+  width:100%;
+  border:none;
+  margin-top:10px;
+  padding:13px 14px;
+  border-radius:16px;
+  background:#fff3ed;
+  color:#9b3d20;
+  font-weight:1000;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.drugItemsWrap{
+  margin-top:12px;
+  display:none;
+}
+
+.drugCourseCard.open .drugItemsWrap{
+  display:block;
+}
+
+.groupHubCard{
+  background:
+    linear-gradient(rgba(0,0,0,.45), rgba(0,0,0,.72)),
+    url("https://img.icons8.com/fluency/512/conference-call.png") center/cover no-repeat !important;
+  border:1px solid rgba(255,255,255,.14);
+  box-shadow:0 14px 34px rgba(0,0,0,.22);
+}
+
+#groupHubSection{
+  padding:82px 14px 120px;
+  min-height:calc(100vh - 72px);
+  background:linear-gradient(180deg,#f4f8ff,#f4f7f6);
+}
+
+.groupPageHeader{
+  position:fixed;
+  top:72px;
+  left:50%;
+  transform:translateX(-50%);
+  width:100%;
+  max-width:480px;
+  z-index:950;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  background:#f4f8ff;
+  padding:12px 14px;
+  box-shadow:0 10px 24px rgba(0,0,0,.08);
+}
+
+.groupBackBtn{
+  width:46px;
+  height:46px;
+  border:none;
+  border-radius:50%;
+  background:#111;
+  color:#fff;
+  font-size:24px;
+  font-weight:900;
+}
+
+.groupPageHeader h2{
+  margin:0;
+  font-size:26px;
+  font-weight:1000;
+  color:#10233f;
+}
+
+.groupPageHeader p{
+  margin:4px 0 0;
+  font-size:13px;
+  color:#5c6878;
+}
+
+.groupHero{
+  margin:8px 0 18px;
+  padding:22px;
+  border-radius:30px;
+  color:#fff;
+  background:
+    radial-gradient(circle at top right,rgba(255,214,0,.35),transparent 35%),
+    linear-gradient(135deg,#071a33,#1e88e5,#00c853);
+  box-shadow:0 18px 40px rgba(30,136,229,.26);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.groupHeroTitle{
+  font-size:21px;
+  font-weight:1000;
+}
+
+.groupHeroSub{
+  margin-top:5px;
+  font-size:13px;
+  opacity:.9;
+  line-height:1.4;
+}
+
+#groupHeroStatus{
+  min-width:82px;
+  height:82px;
+  border-radius:50%;
+  background:rgba(255,255,255,.18);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:34px;
+  font-weight:1000;
+  border:3px solid rgba(255,255,255,.45);
+}
+
+.groupJoinCard,
+.myGroupCard{
+  background:#fff;
+  border-radius:28px;
+  padding:16px;
+  box-shadow:0 14px 34px rgba(0,0,0,.08);
+  border:1px solid rgba(30,136,229,.12);
+  margin-bottom:16px;
+}
+
+.groupJoinTitle,
+.myGroupTitle{
+  font-size:19px;
+  font-weight:1000;
+  color:#10233f;
+}
+
+.groupJoinSub,
+.myGroupMeta{
+  font-size:13px;
+  color:#5c6878;
+  line-height:1.45;
+  margin-top:6px;
+}
+
+.groupMemberList{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  margin-top:14px;
+}
+
+.groupMemberRow{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  background:#f7fbff;
+  border:1px solid #e6eef8;
+  border-radius:18px;
+  padding:12px;
+}
+
+.groupMemberName{
+  font-size:14px;
+  font-weight:1000;
+  color:#10233f;
+}
+
+.groupMemberMeta{
+  font-size:12px;
+  color:#5c6878;
+  line-height:1.35;
+  margin-top:3px;
+}
+
+.groupGenderBadge{
+  padding:7px 10px;
+  border-radius:999px;
+  font-size:12px;
+  font-weight:900;
+  background:#e9f7ef;
+  color:#0f6d42;
+  white-space:nowrap;
+}
+
+.groupWhatsappBtn{
+  display:block;
+  text-decoration:none;
+  text-align:center;
+  border-radius:18px;
+  padding:15px 12px;
+  background:#00c853;
+  color:#fff;
+  font-weight:1000;
+  margin-top:14px;
+  box-shadow:0 12px 24px rgba(0,200,83,.25);
+}
+
+.groupClosed{
+  background:#fff;
+  border-radius:26px;
+  padding:20px;
+  text-align:center;
+  color:#5c6878;
+  box-shadow:0 14px 34px rgba(0,0,0,.08);
+}
+
   </style>
  </head>
  <body>
@@ -2154,6 +2633,16 @@ You’re offline — reconnect to continue
   <h2 class="cardValue" id="rxProgressMini">0%</h2>
 </div>
 
+<div class="dark drugTrackerCard clickable" onclick="openDrugTracker()">
+  <div class="cardLabel">Drug Tracker</div>
+  <h2 class="cardValue" id="drugTrackerMini">0%</h2>
+</div>
+
+<div class="dark groupHubCard clickable" onclick="openGroupHub()">
+  <div class="cardLabel">Group Hub</div>
+  <h2 class="cardValue" id="groupHubMini">Join</h2>
+</div>
+
 </div>
 </div> <!-- profileWrap end -->
 </div> <!-- profileSection end -->
@@ -2176,9 +2665,77 @@ You’re offline — reconnect to continue
       <div class="rxHeroSub">Stay on top of every treated topic ✨</div>
     </div>
     <div id="rxHeroPercent">0%</div>
+    
   </div>
+  <div class="rxActionRow">
+  <button onclick="printRxProgress()">🖨 Print Progress</button>
+  <button onclick="loadRxProgress()">🔄 Refresh</button>
+  <button onclick="resetRxProgress()">♻️ Reset</button>
+</div>
 
   <div id="rxCoursesBox"></div>
+
+</div>
+
+<div class="appSection" id="drugTrackerSection">
+
+  <div class="drugPageHeader">
+    <button onclick="openProfileTab()" class="drugBackBtn">←</button>
+    <div>
+      <h2>💊 Drug Tracker</h2>
+      <p>Track drugs learnt in class, notes and reading links</p>
+    </div>
+  </div>
+
+  <div class="drugHero">
+    <div>
+      <div class="drugHeroTitle">Drug Coverage</div>
+      <div class="drugHeroSub">Tick completed drugs and revise pending ones ✨</div>
+    </div>
+    <div id="drugHeroPercent">0%</div>
+  </div>
+
+  <div class="drugActionRow">
+    <button onclick="printDrugTracker()">🖨 Print</button>
+    <button onclick="loadDrugTracker()">🔄 Refresh</button>
+    <button onclick="resetDrugTracker()">♻️ Reset</button>
+  </div>
+
+  <input class="field" id="drugSearchInput" placeholder="Search drug..." oninput="loadDrugTracker()" style="margin:0 0 14px;">
+
+  <div id="drugCoursesBox"></div>
+
+</div>
+
+<div class="appSection" id="groupHubSection">
+
+  <div class="groupPageHeader">
+    <button onclick="openProfileTab()" class="groupBackBtn">←</button>
+    <div>
+      <h2>👥 Group Hub</h2>
+      <p>Join your class group fairly by gender balance</p>
+    </div>
+  </div>
+
+  <div class="groupHero">
+    <div>
+      oupHeroTitle" id="groupSessionTitle">Class Groups</div>
+      <div class="groupHeroSub" id="groupSessionMeta">Loading grouping session...</div>
+    </div>
+    <div id="groupHeroStatus">👥</div>
+  </div>
+
+  <div class="groupJoinCard" id="groupJoinCard" style="display:none;">
+  <div class="groupJoinTitle">Select Gender</div>
+  <div class="groupJoinSub">Choose your gender before joining this grouping.</div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;">
+    <button class="btn" onclick="selectGroupGender('male')">Male</button>
+    <button class="btn secondary" onclick="selectGroupGender('female')">Female</button>
+  </div>
+</div>
+
+  <div id="myGroupBox"></div>
 
 </div>
     
@@ -2512,6 +3069,7 @@ You’re offline — reconnect to continue
     window.selectedWin = "";
     window.initialAwardSnapshotHandled = false;
     window.fpEmail = "";
+    window.activeGroupSessionId = "";
     const DEFAULT_MIGRATION_PASSWORD = "pharmaGAME";
     const PAYMENT_LINK = "https://paystack.shop/pay/pharmagame";
     const SYSTEM_OWNER_EMAIL = "officialpharmagame@gmail.com";
@@ -2528,8 +3086,8 @@ window.lastLeadPopupRank = 0;
 window.finalWinnerShown = false;
 window.lastLeadPopupTime = 0;
 
-const APP_VERSION = "1.0.7";
-const LATEST_APP_VERSION = "1.0.7";
+const APP_VERSION = "1.0.8";
+const LATEST_APP_VERSION = "1.0.8";
 
 function updateOfflineBanner(){
   const banner = document.getElementById("offlineBanner");
@@ -2629,6 +3187,216 @@ async function saveMaintenanceMode() {
   }
 }
 
+window.editRxTopic = async function(courseId, topicId, currentTitle, currentOrder){
+
+  const title = prompt("Edit topic title", currentTitle);
+  if(title === null) return;
+
+  const order = prompt("Edit topic order", currentOrder);
+  if(order === null) return;
+
+  try{
+
+    await window.fb.updateDoc(
+      window.fb.doc(
+        window.fb.db,
+        "rxCourses",
+        courseId,
+        "topics",
+        topicId
+      ),
+      {
+        title: title.trim(),
+        order: Number(order) || 0,
+        updatedAt: window.fb.serverTimestamp()
+      }
+    );
+
+    showMsg("Topic updated ✅", "#00c853");
+
+    loadRxAdminManager();
+
+  }catch(err){
+    console.error(err);
+    showMsg("Update failed", "#e53935");
+  }
+};
+
+window.resetRxProgress = async function(){
+  if(!window.currentFirebaseUID) return showMsg("Login first", "#e53935");
+
+  const ok = confirm("Reset all your Rx Progress ticks?");
+  if(!ok) return;
+
+  try{
+    await window.fb.deleteDoc(
+      window.fb.doc(window.fb.db, "rxProgress", window.currentFirebaseUID)
+    );
+
+    showMsg("Rx Progress reset ✅", "#00c853");
+    await loadRxProgress();
+
+  }catch(err){
+    console.error(err);
+    showMsg("Reset failed", "#e53935");
+  }
+};
+
+window.printRxProgress = function(){
+  const hero = document.querySelector(".rxHero")?.outerHTML || "";
+  const courses = document.getElementById("rxCoursesBox")?.outerHTML || "";
+
+  const name = window.currentUserData?.name || window.currentUserData?.username || "Student";
+  const uid = window.currentUserData?.userID || window.currentFirebaseUID || "";
+
+  const win = window.open("", "_blank");
+
+  win.document.write(`
+    <html>
+      <head>
+        <title>Rx Progress Report</title>
+        <style>
+          body{
+            font-family:Arial,sans-serif;
+            background:#f4fff8;
+            padding:24px;
+            color:#123727;
+          }
+
+          .reportTop{
+            background:linear-gradient(135deg,#071f16,#0f9d58,#00c853);
+            color:white;
+            padding:22px;
+            border-radius:24px;
+            margin-bottom:18px;
+          }
+
+          .reportTop h1{
+            margin:0;
+            font-size:28px;
+          }
+
+          .reportTop p{
+            margin:6px 0 0;
+            font-size:14px;
+          }
+
+          .rxHero{
+            padding:20px;
+            border-radius:24px;
+            color:white;
+            background:linear-gradient(135deg,#071f16,#0f9d58,#00c853);
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            margin-bottom:18px;
+          }
+
+          #rxHeroPercent{
+            font-size:34px;
+            font-weight:1000;
+          }
+
+          .rxCourseCard{
+            background:white;
+            border-radius:22px;
+            padding:16px;
+            margin-bottom:14px;
+            border:1px solid #dcefe4;
+          }
+
+          .rxCourseTop{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            gap:12px;
+          }
+
+          .rxCourseTitle{
+            font-size:20px;
+            font-weight:900;
+          }
+
+          .rxCourseMeta{
+            font-size:13px;
+            color:#66736b;
+            margin-top:4px;
+          }
+
+          .rxPercent{
+            font-weight:900;
+            font-size:18px;
+          }
+
+          .rxBar{
+            height:10px;
+            background:#e8f5e9;
+            border-radius:999px;
+            overflow:hidden;
+            margin:12px 0;
+          }
+
+          .rxFill{
+            height:100%;
+            background:#00c853;
+          }
+
+          .rxOpenBtn{
+            display:none;
+          }
+
+          .rxTopicsWrap{
+            display:block !important;
+          }
+
+          .rxTopic{
+            display:flex;
+            gap:10px;
+            padding:10px;
+            border-radius:12px;
+            background:#f7faf8;
+            margin-top:8px;
+          }
+
+          .rxTopic input{
+            width:18px;
+            height:18px;
+          }
+
+          @media print{
+            body{background:white;padding:0;}
+            .reportTop,.rxHero,.rxCourseCard{
+              break-inside:avoid;
+            }
+          }
+        </style>
+      </head>
+
+      <body>
+        <div class="reportTop">
+          <h1>💊 Rx Progress Report</h1>
+          <p>${name} • ${uid}</p>
+          <p>Generated: ${new Date().toLocaleString()}</p>
+        </div>
+
+        ${hero}
+        ${courses}
+
+        <script>
+          window.onload = function(){
+            setTimeout(function(){
+              window.print();
+            }, 400);
+          };
+        <\/script>
+      </body>
+    </html>
+  `);
+
+  win.document.close();
+};
+
+
 async function loadRxAdminManager(){
   const select = document.getElementById("rxAdminCourseSelect");
   const list = document.getElementById("rxAdminList");
@@ -2649,40 +3417,55 @@ async function loadRxAdminManager(){
       const courseId = courseDoc.id;
 
       const option = document.createElement("option");
-      option.value = courseId;
-      option.textContent = course.title || courseId;
-      select.appendChild(option);
+option.value = courseId;
+option.textContent = course.title || courseId;
+select.appendChild(option);
 
-      const topicsSnap = await window.fb.getDocs(
-        window.fb.query(
-          window.fb.collection(window.fb.db, "rxCourses", courseId, "topics"),
-          window.fb.orderBy("order", "asc")
-        )
-      );
+const topicsSnap = await window.fb.getDocs(
+  window.fb.query(
+    window.fb.collection(window.fb.db, "rxCourses", courseId, "topics"),
+    window.fb.orderBy("order", "asc")
+  )
+);
 
-      html += `
-        <div class="paymentRow">
-          <div class="paymentMain">
-            <div class="paymentUser">📚 ${course.title || courseId}</div>
-            <div class="paymentMeta">${topicsSnap.size} topics • ID: ${courseId}</div>
-          </div>
-          <button class="miniBtn" onclick="deleteRxCourse('${courseId}')">Delete</button>
-        </div>
-      `;
+html += `
+  <div class="paymentRow" onclick="toggleAdminRxCourse('${courseId}')" style="cursor:pointer;">
+    <div class="paymentMain">
+      <div class="paymentUser">📚 ${course.title || courseId}</div>
+      <div class="paymentMeta">${topicsSnap.size} topics • ID: ${courseId}</div>
+    </div>
 
-      topicsSnap.docs.forEach(t => {
-        const topic = t.data();
-        html += `
-          <div class="paymentRow" style="margin-left:14px;background:#f7faf8;">
-            <div class="paymentMain">
-              <div class="paymentUser">↳ ${topic.title || t.id}</div>
-              <div class="paymentMeta">Order: ${topic.order || 0} • ID: ${t.id}</div>
-            </div>
-            <button class="miniBtn" onclick="deleteRxTopic('${courseId}','${t.id}')">Delete</button>
-          </div>
-        `;
-      });
-    }
+    <div style="display:flex;gap:8px;">
+      <button class="miniBtn" onclick="event.stopPropagation(); deleteRxCourse('${courseId}')">Delete</button>
+      <button class="miniBtn" onclick="event.stopPropagation(); toggleAdminRxCourse('${courseId}')">⌄</button>
+    </div>
+  </div>
+
+  <div id="admin-rx-topics-${courseId}" style="display:none;margin:8px 0 12px 14px;">
+`;
+
+topicsSnap.docs.forEach(t => {
+  const topic = t.data();
+
+  html += `
+    <div class="paymentRow" style="background:#f7faf8;">
+      <div class="paymentMain">
+        <div class="paymentUser">↳ ${topic.title || t.id}</div>
+        <div class="paymentMeta">Order: ${topic.order || 0} • ID: ${t.id}</div>
+      </div>
+
+      <div style="display:flex;gap:8px;">
+        <button class="miniBtn" onclick="editRxTopic('${courseId}','${t.id}','${String(topic.title || t.id).replace(/'/g,"\\'")}',${Number(topic.order || 0)})">Edit</button>
+        <button class="miniBtn" onclick="deleteRxTopic('${courseId}','${t.id}')">Delete</button>
+      </div>
+    </div>
+  `;
+});
+
+html += `
+  </div>
+`;
+ } // end for loop
 
     list.innerHTML = html || `<div class="adminMini">No Rx Progress courses yet.</div>`;
 
@@ -2691,6 +3474,13 @@ async function loadRxAdminManager(){
     list.innerHTML = `<div class="adminMini">Failed to load Rx Progress courses.</div>`;
   }
 }
+
+window.toggleAdminRxCourse = function(courseId){
+  const box = document.getElementById("admin-rx-topics-" + courseId);
+  if(!box) return;
+
+  box.style.display = box.style.display === "none" ? "block" : "none";
+};
 
 async function saveRxCourse(){
   const id = document.getElementById("rxAdminCourseId").value.trim().toLowerCase().replace(/\s+/g,"_");
@@ -2772,6 +3562,244 @@ async function deleteRxCourse(courseId){
     showMsg("Failed to delete course", "#e53935");
   }
 }
+
+async function loadDrugAdminManager(){
+  const select = document.getElementById("drugAdminCourseSelect");
+  const list = document.getElementById("drugAdminList");
+  if(!select || !list) return;
+
+  select.innerHTML = "";
+  list.innerHTML = "Loading Drug Tracker...";
+
+  try{
+    const snap = await window.fb.getDocs(
+      window.fb.collection(window.fb.db, "drugCourses")
+    );
+
+    let html = "";
+
+    for(const courseDoc of snap.docs){
+      const course = courseDoc.data();
+      const courseId = courseDoc.id;
+
+      const option = document.createElement("option");
+      option.value = courseId;
+      option.textContent = course.title || courseId;
+      select.appendChild(option);
+
+      const drugsSnap = await window.fb.getDocs(
+        window.fb.query(
+          window.fb.collection(window.fb.db, "drugCourses", courseId, "drugs"),
+          window.fb.orderBy("order", "asc")
+        )
+      );
+
+      html += `
+        <div class="paymentRow">
+          <div class="paymentMain">
+            <div class="paymentUser">💊 ${course.title || courseId}</div>
+            <div class="paymentMeta">${drugsSnap.size} drugs • ID: ${courseId}</div>
+          </div>
+          <button class="miniBtn" onclick="deleteDrugCourse('${courseId}')">Delete</button>
+        </div>
+      `;
+
+      drugsSnap.docs.forEach(d => {
+        const drug = d.data();
+
+        html += `
+          <div class="paymentRow" style="margin-left:14px;background:#fffaf7;">
+            <div class="paymentMain">
+              <div class="paymentUser">↳ ${drug.name || d.id}</div>
+              <div class="paymentMeta">
+                Class: ${drug.drugClass || "-"} • Order: ${drug.order || 0}<br>
+                ${drug.note || "No note"}
+              </div>
+            </div>
+
+            <div style="display:flex;gap:8px;">
+              <button class="miniBtn" onclick="editDrugItem('${courseId}','${d.id}')">Edit</button>
+              <button class="miniBtn" onclick="deleteDrugItem('${courseId}','${d.id}')">Delete</button>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    list.innerHTML = html || `<div class="adminMini">No drugs added yet.</div>`;
+
+  }catch(err){
+    console.error(err);
+    list.innerHTML = `<div class="adminMini">Failed to load Drug Tracker.</div>`;
+  }
+}
+
+async function saveDrugCourse(){
+  const id = document.getElementById("drugAdminCourseId").value.trim().toLowerCase().replace(/\s+/g,"_");
+  const title = document.getElementById("drugAdminCourseTitle").value.trim();
+
+  if(!id || !title) return showMsg("Enter course ID and title", "#e53935");
+
+  try{
+    await window.fb.setDoc(
+      window.fb.doc(window.fb.db, "drugCourses", id),
+      {
+        title,
+        createdAt: window.fb.serverTimestamp(),
+        updatedAtMs: Date.now()
+      },
+      { merge:true }
+    );
+
+    document.getElementById("drugAdminCourseId").value = "";
+    document.getElementById("drugAdminCourseTitle").value = "";
+
+    showMsg("Drug course saved ✅", "#00c853");
+    await loadDrugAdminManager();
+
+  }catch(err){
+    console.error(err);
+    showMsg("Failed to save drug course", "#e53935");
+  }
+}
+
+async function saveDrugItem(){
+  const courseId = document.getElementById("drugAdminCourseSelect").value;
+  const drugId = document.getElementById("drugAdminId").value.trim().toLowerCase().replace(/\s+/g,"_");
+  const name = document.getElementById("drugAdminName").value.trim();
+  const drugClass = document.getElementById("drugAdminClass").value.trim();
+  const note = document.getElementById("drugAdminNote").value.trim();
+  const readLink = document.getElementById("drugAdminReadLink").value.trim();
+  const order = Number(document.getElementById("drugAdminOrder").value || 0);
+
+  if(!courseId) return showMsg("Select course first", "#e53935");
+  if(!drugId || !name) return showMsg("Enter drug ID and name", "#e53935");
+
+  try{
+    await window.fb.setDoc(
+      window.fb.doc(window.fb.db, "drugCourses", courseId, "drugs", drugId),
+      {
+        name,
+        drugClass,
+        note,
+        readLink,
+        order,
+        active:true,
+        createdAt: window.fb.serverTimestamp(),
+        updatedAtMs: Date.now()
+      },
+      { merge:true }
+    );
+
+    ["drugAdminId","drugAdminName","drugAdminClass","drugAdminNote","drugAdminReadLink","drugAdminOrder"]
+      .forEach(id => document.getElementById(id).value = "");
+
+    showMsg("Drug added ✅", "#00c853");
+    await loadDrugAdminManager();
+
+  }catch(err){
+    console.error(err);
+    showMsg("Failed to add drug", "#e53935");
+  }
+}
+
+async function editDrugItem(courseId, drugId){
+  try{
+    const ref = window.fb.doc(window.fb.db, "drugCourses", courseId, "drugs", drugId);
+    const snap = await window.fb.getDoc(ref);
+    if(!snap.exists()) return showMsg("Drug not found", "#e53935");
+
+    const d = snap.data();
+
+    const name = prompt("Drug name", d.name || drugId);
+    if(name === null) return;
+
+    const drugClass = prompt("Drug class", d.drugClass || "");
+    if(drugClass === null) return;
+
+    const note = prompt("Small note", d.note || "");
+    if(note === null) return;
+
+    const readLink = prompt("Reading link", d.readLink || "");
+    if(readLink === null) return;
+
+    const order = prompt("Order", d.order || 0);
+    if(order === null) return;
+
+    await window.fb.setDoc(ref, {
+      name: name.trim(),
+      drugClass: drugClass.trim(),
+      note: note.trim(),
+      readLink: readLink.trim(),
+      order: Number(order) || 0,
+      updatedAtMs: Date.now()
+    }, { merge:true });
+
+    showMsg("Drug updated ✅", "#00c853");
+    await loadDrugAdminManager();
+
+  }catch(err){
+    console.error(err);
+    showMsg("Failed to edit drug", "#e53935");
+  }
+}
+
+async function deleteDrugCourse(courseId){
+  if(!confirm("Delete this drug course? Drugs inside may remain.")) return;
+
+  try{
+    await window.fb.deleteDoc(
+      window.fb.doc(window.fb.db, "drugCourses", courseId)
+    );
+
+    showMsg("Drug course deleted ✅", "#00c853");
+    await loadDrugAdminManager();
+
+  }catch(err){
+    console.error(err);
+    showMsg("Failed to delete drug course", "#e53935");
+  }
+}
+
+async function deleteDrugItem(courseId, drugId){
+  if(!confirm("Delete this drug?")) return;
+
+  try{
+    await window.fb.deleteDoc(
+      window.fb.doc(window.fb.db, "drugCourses", courseId, "drugs", drugId)
+    );
+
+    showMsg("Drug deleted ✅", "#00c853");
+    await loadDrugAdminManager();
+
+  }catch(err){
+    console.error(err);
+    showMsg("Failed to delete drug", "#e53935");
+  }
+}
+
+window.printDrugTracker = function(){
+  window.print();
+};
+
+window.resetDrugTracker = async function(){
+  if(!window.currentFirebaseUID) return showMsg("Login first", "#e53935");
+
+  if(!confirm("Reset all Drug Tracker ticks?")) return;
+
+  try{
+    await window.fb.deleteDoc(
+      window.fb.doc(window.fb.db, "drugProgress", window.currentFirebaseUID)
+    );
+
+    showMsg("Drug Tracker reset ✅", "#00c853");
+    await loadDrugTracker();
+
+  }catch(err){
+    console.error(err);
+    showMsg("Reset failed", "#e53935");
+  }
+};
 
 async function deleteRxTopic(courseId, topicId){
   if(!confirm("Delete this topic?")) return;
@@ -4321,7 +5349,7 @@ const map = {
     }
 
     function switchAppSection(sectionId, navKey) {
-["homeSection", "aiSection", "awardsSection", "profileSection", "rxProgressSection"].forEach((id) => {
+["homeSection", "aiSection", "awardsSection", "profileSection", "rxProgressSection", "drugTrackerSection", "groupHubSection"].forEach((id) => {
       const el = document.getElementById(id);
         if (el) el.classList.toggle("active", id === sectionId);
       });
@@ -5280,7 +6308,9 @@ async function preloadAdminData() {
           <div class="sideItem" data-section="anonymous" onclick="openSection(event,'anonymous')">Anonymous</div>
           <div class="sideItem" data-section="classai" onclick="openSection(event,'classai')">Class AI</div>
           <div class="sideItem" data-section="rxprogress" onclick="openSection(event,'rxprogress')">Rx Progress</div>
-          <div class="sideItem" data-section="rules" onclick="openSection(event,'rules')">Rules</div>
+         <div class="sideItem" data-section="drugtracker" onclick="openSection(event,'drugtracker')">Drug Tracker</div>
+         <div class="sideItem" data-section="grouphub" onclick="openSection(event,'grouphub')">Group Hub</div>
+         <div class="sideItem" data-section="rules" onclick="openSection(event,'rules')">Rules</div>
           <div class="sideItem" data-section="payments" onclick="openSection(event,'payments')">Payments</div>
           <div class="sideItem" data-section="finalwinners" onclick="openSection(event,'finalwinners')">Final Winners</div>
           <div class="sideItem" data-section="system" onclick="openSection(event,'system')">System</div>
@@ -5458,6 +6488,67 @@ async function preloadAdminData() {
     <h3 style="margin-top:0;">Saved Sources</h3>
     <div id="classAiNotesList" class="classAiFileGrid"></div>
   </div>
+</div>
+
+<div id="adminGrouphub" class="adminPage">
+  <h3>Group Hub Manager</h3>
+  <div class="adminMini">
+    Create different grouping sessions. Old groupings stay here for editing or deleting.
+  </div>
+
+  <input id="groupAdminTitle" class="field" placeholder="Grouping title e.g Pharmacognosy Groups">
+
+  <select id="groupAdminStream" class="field" onchange="calculateGroupPreview()">
+    <option value="">Select class</option>
+    <option value="A">Class A - George</option>
+    <option value="B">Class B - Action</option>
+ <option value="BOTH">Both Class A & B</option>
+    </select>
+
+  <input id="groupAdminSize" class="field" type="number"
+    placeholder="Number of users per group e.g 5"
+    oninput="calculateGroupPreview()">
+
+  <div id="groupCalcPreview" class="adminMini">
+    Select class and enter group size to see groups needed.
+  </div>
+
+  <label class="inlineCheck" style="margin-top:12px;">
+    <input id="groupAdminOpen" type="checkbox" checked>
+    <span>Open joining</span>
+  </label>
+
+  <label class="inlineCheck" style="margin-top:12px;">
+    <input id="groupIncludeAdmins" type="checkbox">
+    <span>Include admins in grouping</span>
+  </label>
+
+  <button class="btn" onclick="saveGroupSession()">Create Grouping</button>
+
+  <div id="groupAdminList" class="paymentsList" style="margin-top:16px;"></div>
+</div>
+
+<div id="adminDrugtracker" class="adminPage">
+  <h3>Drug Tracker Manager</h3>
+  <div class="adminMini">Add drugs learnt in class with notes and reading links.</div>
+
+  <input id="drugAdminCourseId" class="field" placeholder="Course ID e.g pharmacology">
+  <input id="drugAdminCourseTitle" class="field" placeholder="Course title e.g Pharmacology">
+  <button class="btn" onclick="saveDrugCourse()">Save Course</button>
+
+  <hr style="margin:18px 0;border:none;border-top:1px solid #eee">
+
+  <select id="drugAdminCourseSelect" class="field"></select>
+  <input id="drugAdminId" class="field" placeholder="Drug ID e.g paracetamol">
+  <input id="drugAdminName" class="field" placeholder="Drug name e.g Paracetamol">
+  <input id="drugAdminClass" class="field" placeholder="Drug class e.g Analgesic">
+  <textarea id="drugAdminNote" class="field" placeholder="Small note on the drug" style="min-height:90px;resize:none"></textarea>
+  <input id="drugAdminReadLink" class="field" placeholder="Reading link e.g https://...">
+  <input id="drugAdminOrder" class="field" type="number" placeholder="Order e.g 1">
+
+  <button class="btn" onclick="saveDrugItem()">Add Drug</button>
+
+  <div id="drugAdminList" class="paymentsList" style="margin-top:16px;"></div>
 </div>
 
 <div id="adminRxprogress" class="adminPage">
@@ -5650,6 +6741,8 @@ preloadAdminData().then(() => {
         specialpayments: "adminSpecialPayments",
        system: "adminSystem",
 maintenance: "adminMaintenance",
+drugtracker: "adminDrugtracker",
+grouphub: "adminGrouphub",
 rxprogress: "adminRxprogress"
       };
       const page = document.getElementById(map[section]);
@@ -5668,8 +6761,16 @@ rxprogress: "adminRxprogress"
   renderAdminAwardsLeaderboard();
 }
 
+if (section === "grouphub") {
+  loadGroupAdminManager();
+}
+
 if (section === "rxprogress") {
   loadRxAdminManager();
+}
+
+if (section === "drugtracker") {
+  loadDrugAdminManager();
 }
 
 if (section === "users") {
@@ -5977,6 +7078,336 @@ function renderAdminOnlineUsers(users) {
     `;
     listEl.appendChild(row);
   });
+}
+
+async function loadGroupAdminManager(){
+  const list = document.getElementById("groupAdminList");
+  if(!list) return;
+
+  list.innerHTML = "Loading Group Hub...";
+
+  try{
+    const sessionsSnap = await window.fb.getDocs(
+      window.fb.query(
+        window.fb.collection(window.fb.db, "groupSessions"),
+        window.fb.orderBy("createdAtMs", "desc")
+      )
+    );
+
+    if(sessionsSnap.empty){
+      list.innerHTML = `<div class="adminMini">No grouping sessions created yet.</div>`;
+      return;
+    }
+
+    let html = "";
+
+    for(const sessionDoc of sessionsSnap.docs){
+
+      const session = sessionDoc.data();
+      const sessionId = sessionDoc.id;
+
+      const groupsSnap = await window.fb.getDocs(
+        window.fb.collection(window.fb.db, "groupSessions", sessionId, "groups")
+      );
+
+      html += `
+        <div class="paymentRow"
+          onclick="toggleGroupBox('session-${sessionId}')"
+          style="cursor:pointer;">
+
+          <div class="paymentMain">
+            <div class="paymentUser">
+              👥 ${session.title || sessionId}
+            </div>
+
+            <div class="paymentMeta">
+              ${
+  session.stream === "A"
+    ? "Class A - George"
+    : session.stream === "B"
+      ? "Class B - Action"
+      : "Both Classes"
+}<br>
+              ${groupsSnap.size} groups •
+              ${session.assignedCount || 0} assigned users •
+              Group size: ${session.groupSize || "-"}<br>
+              Joining: ${session.open ? "Open" : "Closed"}
+            </div>
+          </div>
+
+          <div style="display:flex;gap:8px;">
+            <button class="miniBtn"
+              onclick="event.stopPropagation(); toggleGroupSessionOpen('${sessionId}', ${session.open === true ? "false" : "true"})">
+              ${session.open ? "Close" : "Open"}
+            </button>
+
+            <button class="miniBtn"
+              onclick="event.stopPropagation(); deleteGroupSession('${sessionId}')">
+              Delete
+            </button>
+          </div>
+        </div>
+
+        <div id="session-${sessionId}" style="display:none;margin-left:12px;margin-bottom:14px;">
+      `;
+
+      for(const groupDoc of groupsSnap.docs){
+
+        const group = groupDoc.data();
+        const groupId = groupDoc.id;
+
+        html += `
+          <div class="paymentRow"
+            onclick="toggleGroupBox('group-${sessionId}-${groupId}')"
+            style="background:#f7fbff;cursor:pointer;">
+
+            <div class="paymentMain">
+              <div class="paymentUser">
+                ↳ ${group.name || groupId}
+              </div>
+
+              <div class="paymentMeta">
+                Members: ${group.totalCount || 0}/${session.groupSize || "-"} •
+                Male: ${group.maleCount || 0} •
+                Female: ${group.femaleCount || 0}
+              </div>
+            </div>
+
+            <button class="miniBtn"
+              onclick="event.stopPropagation(); editGroupWhatsapp('${sessionId}','${groupId}','${group.whatsappLink || ""}')">
+              WhatsApp
+            </button>
+          </div>
+
+          <div id="group-${sessionId}-${groupId}"
+            style="display:none;margin-left:14px;margin-bottom:12px;">
+
+            <div class="adminMini">
+              ${group.whatsappLink ? "WhatsApp link added ✅" : "No WhatsApp link yet"}
+            </div>
+          </div>
+        `;
+      }
+
+      html += `
+        </div>
+      `;
+    }
+
+    list.innerHTML = html;
+
+  }catch(err){
+    console.error(err);
+    list.innerHTML = `<div class="adminMini">Failed to load Group Hub.</div>`;
+  }
+}
+
+async function calculateGroupPreview(){
+  const stream = document.getElementById("groupAdminStream")?.value;
+  const size = Number(document.getElementById("groupAdminSize")?.value || 0);
+  const preview = document.getElementById("groupCalcPreview");
+
+  if(!preview) return;
+
+  if(!stream || !size){
+    preview.innerHTML = "Select class and enter group size to see groups needed.";
+    return;
+  }
+
+  try{
+    preview.innerHTML = "Counting assigned users...";
+
+    const usersSnap = await window.fb.getDocs(
+      window.fb.collection(window.fb.db, "users")
+    );
+
+    let count = 0;
+
+    usersSnap.docs.forEach(docSnap=>{
+      const u = docSnap.data() || {};
+      const userStream = String(u.classStream || "").toUpperCase();
+      const isAdminUser = u.admin === true || u.role === "admin" || u.role === "boss" || u.isBoss === true;
+      const includeAdmins = document.getElementById("groupIncludeAdmins")?.checked === true;
+
+      if((stream === "BOTH" ? ["A","B"].includes(userStream) : userStream === stream) && (includeAdmins || !isAdminUser)){
+        count++;
+      }
+    });
+
+    const groupsNeeded = Math.ceil(count / size);
+
+    preview.innerHTML = `
+      ${stream === "A" ? "Class A - George" : stream === "B" ? "Class B - Action" : "Both Class A & B"} assigned users: <b>${count}</b><br>
+      Members per group: <b>${size}</b><br>
+      Groups needed: <b>${groupsNeeded}</b>
+    `;
+
+  }catch(err){
+    console.error(err);
+    preview.innerHTML = "Failed to calculate groups.";
+  }
+}
+
+async function saveGroupSession(){
+  const title = document.getElementById("groupAdminTitle").value.trim();
+  const stream = document.getElementById("groupAdminStream").value;
+  const groupSize = Number(document.getElementById("groupAdminSize").value || 0);
+  const open = document.getElementById("groupAdminOpen").checked;
+  const includeAdmins = document.getElementById("groupIncludeAdmins").checked;
+
+  if(!title) return showMsg("Enter grouping title", "#e53935");
+  if(!stream) return showMsg("Select class A, B or Both", "#e53935");
+  if(!groupSize) return showMsg("Enter group size", "#e53935");
+
+  try{
+    const usersSnap = await window.fb.getDocs(
+      window.fb.collection(window.fb.db, "users")
+    );
+
+    let assignedCount = 0;
+
+    usersSnap.docs.forEach(docSnap=>{
+      const u = docSnap.data() || {};
+      const userStream = String(u.classStream || "").toUpperCase();
+
+      const isAdminUser =
+        u.admin === true ||
+        u.role === "admin" ||
+        u.role === "boss" ||
+        u.isBoss === true;
+
+      if((stream === "BOTH" ? ["A","B"].includes(userStream) : userStream === stream) && (includeAdmins || !isAdminUser)){
+        assignedCount++;
+      }
+    });
+
+    let groupCount = Math.ceil(assignedCount / groupSize);
+
+if(groupCount < 1){
+  groupCount = Number(prompt("No users assigned yet. How many empty groups should I create?", "1") || 0);
+}
+
+if(groupCount < 1){
+  return showMsg("Enter number of groups to create", "#e53935");
+}
+
+    const safeTitle = title.toLowerCase().replace(/[^a-z0-9]+/g,"_").replace(/^_+|_+$/g,"");
+    const sessionId = `${safeTitle}_${stream.toLowerCase()}_${Date.now()}`;
+
+    const batch = window.fb.writeBatch(window.fb.db);
+
+    batch.set(
+      window.fb.doc(window.fb.db, "groupSessions", sessionId),
+      {
+        title,
+        stream,
+        streamName: stream === "A" ? "George" : stream === "B" ? "Action" : "Both Classes",
+        groupSize,
+        groupCount,
+        assignedCount,
+        open,
+        includeAdmins,
+        createdAt: window.fb.serverTimestamp(),
+        createdAtMs: Date.now(),
+        updatedAtMs: Date.now()
+      },
+      { merge:true }
+    );
+
+    for(let i = 1; i <= groupCount; i++){
+      const groupId = "group_" + i;
+
+      batch.set(
+        window.fb.doc(window.fb.db, "groupSessions", sessionId, "groups", groupId),
+        {
+          name: `${stream === "BOTH" ? "Combined" : "Class " + stream} Group ${i}`,
+          stream,
+          whatsappLink: "",
+          totalCount: 0,
+          maleCount: 0,
+          femaleCount: 0,
+          createdAt: window.fb.serverTimestamp(),
+          createdAtMs: Date.now()
+        },
+        { merge:true }
+      );
+    }
+
+    await batch.commit();
+
+    document.getElementById("groupAdminTitle").value = "";
+    document.getElementById("groupAdminSize").value = "";
+    document.getElementById("groupAdminStream").value = "";
+    document.getElementById("groupCalcPreview").innerHTML =
+      "Select class and enter group size to see groups needed.";
+
+    showMsg("Grouping created ✅", "#00c853");
+    await loadGroupAdminManager();
+
+  }catch(err){
+    console.error(err);
+    showMsg("Failed to create grouping", "#e53935");
+  }
+}
+
+async function editGroupWhatsapp(sessionId, groupId, currentLink){
+  const link = prompt("Paste WhatsApp group link", currentLink || "");
+  if(link === null) return;
+
+  try{
+    await window.fb.setDoc(
+      window.fb.doc(window.fb.db, "groupSessions", sessionId, "groups", groupId),
+      {
+        whatsappLink: link.trim(),
+        updatedAtMs: Date.now()
+      },
+      { merge:true }
+    );
+
+    showMsg("WhatsApp link saved ✅", "#00c853");
+    await loadGroupAdminManager();
+
+  }catch(err){
+    console.error(err);
+    showMsg("Failed to save WhatsApp link", "#e53935");
+  }
+}
+
+async function toggleGroupSessionOpen(sessionId, open){
+  try{
+    await window.fb.setDoc(
+      window.fb.doc(window.fb.db, "groupSessions", sessionId),
+      {
+        open,
+        updatedAtMs: Date.now()
+      },
+      { merge:true }
+    );
+
+    showMsg(open ? "Joining opened ✅" : "Joining closed ✅", "#00c853");
+    await loadGroupAdminManager();
+
+  }catch(err){
+    console.error(err);
+    showMsg("Failed to update grouping", "#e53935");
+  }
+}
+
+async function deleteGroupSession(sessionId){
+  if(!confirm("Delete this grouping session? Groups inside may remain.")) return;
+
+  try{
+    await window.fb.deleteDoc(
+      window.fb.doc(window.fb.db, "groupSessions", sessionId)
+    );
+
+    showMsg("Grouping deleted ✅", "#00c853");
+    await loadGroupAdminManager();
+
+  }catch(err){
+    console.error(err);
+    showMsg("Failed to delete grouping", "#e53935");
+  }
 }
 
 function stopAdminOnlineWatcher() {
@@ -8025,6 +9456,38 @@ async function loadAdminUsersManager() {
   }
 }
 
+window.assignUserClass = async function(uid, stream){
+  try{
+    await window.fb.setDoc(
+      window.fb.doc(window.fb.db, "users", uid),
+      {
+        classStream: stream || "",
+        classStreamName:
+          stream === "A"
+            ? "George"
+            : stream === "B"
+              ? "Action"
+              : "",
+        updatedAtMs: Date.now()
+      },
+      { merge:true }
+    );
+
+    showMsg(
+      stream
+        ? `Assigned to Class ${stream} ✅`
+        : "Class cleared ✅",
+      "#00c853"
+    );
+
+    await loadAdminUsersManager();
+
+  }catch(err){
+    console.error(err);
+    showMsg("Failed to assign class", "#e53935");
+  }
+};
+
 function filterAdminUsersManager() {
   const q = String(document.getElementById("adminUserSearchInput")?.value || "").trim().toLowerCase();
   const rows = (window.adminUsersManagerCache || []).filter(u => {
@@ -8051,16 +9514,26 @@ function renderAdminUsersManagerList(users) {
   filtered.forEach(u => {
     const row = document.createElement("div");
     row.className = "userManagerRow";
+
+    const classLabel =
+      u.classStream === "A"
+        ? "Class A - George"
+        : u.classStream === "B"
+          ? "Class B - Action"
+          : "No class";
+
     row.innerHTML = `
       <div class="userManagerMain">
         <div class="userManagerName">${u.name || u.username || u.userID || "Unknown User"}</div>
         <div class="userManagerMeta">
           User ID: ${u.userID || "-"} • Username: ${u.username || "-"}<br>
-          Score: ${Number(u.score || 0)} • ${rankFromScore(u.score)} • Payment: ${String(u.paymentStatus || "unpaid")}
+          Score: ${Number(u.score || 0)} • ${rankFromScore(u.score)} • Payment: ${String(u.paymentStatus || "unpaid")}<br>
+          Class: ${classLabel}
         </div>
       </div>
       <div class="statusBadge status-paid">Open</div>
     `;
+
     row.onclick = () => openAdminUserEditor(u.uid);
     box.appendChild(row);
   });
@@ -8072,20 +9545,73 @@ function renderAdminUsersManagerList(users) {
 
 function openAdminUserEditor(uid) {
   const user = (window.adminUsersManagerCache || []).find(u => u.uid === uid);
-  if (!user) return;
+
+  if (!user) {
+    showMsg("User not found in manager", "#e53935");
+    return;
+  }
 
   window.adminSelectedUserUid = uid;
 
-  document.getElementById("adminEditName").textContent = user.name || "-";
-  document.getElementById("adminEditUserID").textContent = user.userID || "-";
-  document.getElementById("adminEditUsername").textContent = user.username || "-";
-  document.getElementById("adminEditBadgeView").textContent = rankFromScore(user.score || 0);
+  const setText = (id, value) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = value;
+  };
 
-  document.getElementById("adminEditPhone").value = user.phone || "";
-  document.getElementById("adminEditScore").value = Number(user.score || 0);
-  document.getElementById("adminEditCardsWon").value = Number(user.cardsWon || 0);
-  document.getElementById("adminEditPaymentStatus").value = String(user.paymentStatus || "unpaid");
-  document.getElementById("adminEditBadge").value = user.badge || "";
+  const setValue = (id, value) => {
+    const el = document.getElementById(id);
+    if (el) el.value = value;
+  };
+
+  setText("adminEditName", user.name || "-");
+  setText("adminEditUserID", user.userID || "-");
+  setText("adminEditUsername", user.username || "-");
+  setText("adminEditBadgeView", rankFromScore(user.score || 0));
+
+  setValue("adminEditPhone", user.phone || "");
+  setValue("adminEditScore", Number(user.score || 0));
+  setValue("adminEditCardsWon", Number(user.cardsWon || 0));
+  setValue("adminEditPaymentStatus", String(user.paymentStatus || "unpaid"));
+  setValue("adminEditBadge", user.badge || "");
+
+  let classBox = document.getElementById("adminUserClassBox");
+
+  if (!classBox) {
+    classBox = document.createElement("div");
+    classBox.id = "adminUserClassBox";
+    classBox.className = "adminMini";
+
+    const editorPanel =
+      document.getElementById("adminUsersManagerEditor") ||
+      document.getElementById("adminUsersManagerList") ||
+      document.getElementById("adminUsers");
+
+    if (editorPanel) editorPanel.parentNode.insertBefore(classBox, editorPanel);
+  }
+
+  const currentClass =
+    user.classStream === "A"
+      ? "Class A - George"
+      : user.classStream === "B"
+        ? "Class B - Action"
+        : "No class assigned";
+
+  if (classBox) {
+    classBox.innerHTML = `
+      <div style="margin-bottom:8px;">
+        Selected user: <b>${user.name || user.username || user.userID || "Unknown User"}</b><br>
+        Current class: <b>${currentClass}</b>
+      </div>
+
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="miniBtn" onclick="assignUserClass('${uid}','A')">Class A - George</button>
+        <button class="miniBtn" onclick="assignUserClass('${uid}','B')">Class B - Action</button>
+        <button class="miniBtn" onclick="assignUserClass('${uid}','')">Clear Class</button>
+      </div>
+    `;
+  }
+
+  showMsg("User opened ✅", "#00c853");
 }
 
 async function saveAdminUserEdits() {
@@ -8842,6 +10368,7 @@ function togglePasswordEye(inputId, btn){
       documentId,
       startAt,
       endAt,
+      updateDoc,
       writeBatch
     } from "https://www.gstatic.com/firebasejs/12.12.0/firebase-firestore.js";
 
@@ -8889,11 +10416,694 @@ function togglePasswordEye(inputId, btn){
       documentId,
       startAt,
       endAt,
+      updateDoc,
       writeBatch
     };
 
     console.log("Firebase Connected ✅");
     window.rxProgressCache = {};
+
+window.openDrugTracker = async function(){
+  switchAppSection("drugTrackerSection", "profile");
+  await loadDrugTracker();
+};
+
+
+window.loadDrugTracker = async function(){
+  const box = document.getElementById("drugCoursesBox");
+  if(!box) return;
+
+  const user = window.fb.auth.currentUser;
+  if(!user) return;
+
+  box.innerHTML = `<div class="rxEmpty">Loading Drug Tracker...</div>`;
+
+  try{
+    const progressSnap = await window.fb.getDoc(
+      window.fb.doc(window.fb.db, "drugProgress", user.uid)
+    );
+
+    const completed = progressSnap.exists() ? progressSnap.data() : {};
+    const search = String(document.getElementById("drugSearchInput")?.value || "").toLowerCase();
+
+    const coursesSnap = await window.fb.getDocs(
+      window.fb.collection(window.fb.db, "drugCourses")
+    );
+
+    let html = "";
+    let totalAll = 0;
+    let doneAll = 0;
+
+    for(const courseDoc of coursesSnap.docs){
+      const courseId = courseDoc.id;
+      const course = courseDoc.data();
+
+      const drugsSnap = await window.fb.getDocs(
+        window.fb.query(
+          window.fb.collection(window.fb.db, "drugCourses", courseId, "drugs"),
+          window.fb.orderBy("order", "asc")
+        )
+      );
+
+      const drugs = drugsSnap.docs.filter(d=>{
+        const drug = d.data();
+        const text = `${drug.name || ""} ${drug.drugClass || ""} ${drug.note || ""}`.toLowerCase();
+        return !search || text.includes(search);
+      });
+
+      if(!drugs.length) continue;
+
+      let done = 0;
+      const total = drugs.length;
+
+      drugs.forEach(d=>{
+        if(completed?.[courseId]?.[d.id] === true) done++;
+      });
+
+      totalAll += total;
+      doneAll += done;
+
+      const percent = total ? Math.round((done / total) * 100) : 0;
+
+      html += `
+  <div class="drugCourseCard" id="drug-course-${courseId}">
+          <div class="drugCourseTop">
+            <div class="drugCourseIcon">💊</div>
+            <div>
+              <div class="drugCourseTitle">${course.title || courseId}</div>
+              <div class="drugCourseMeta">${total} drugs • ${done} done • ${total - done} pending</div>
+            </div>
+            <div class="drugPercent">${percent}%</div>
+          </div>
+
+          <div class="drugBar">
+            <div class="drugFill" style="width:${percent}%"></div>
+          </div>
+      `;
+
+html += `
+  <button class="drugOpenBtn" onclick="toggleDrugCourseOpen('${courseId}')">
+    <span>View drugs</span>
+    <span>⌄</span>
+  </button>
+
+  <div class="drugItemsWrap">
+`;
+
+      drugs.forEach(drugDoc=>{
+        const drug = drugDoc.data();
+        const checked = completed?.[courseId]?.[drugDoc.id] === true;
+
+        html += `
+          <div class="drugItem">
+            <div class="drugItemTop">
+              <div>
+                <div class="drugName">${drug.name || drugDoc.id}</div>
+                <div class="drugClass">${drug.drugClass || "No class added"}</div>
+              </div>
+
+              <button class="drugStatus ${checked ? "done" : ""}"
+                onclick="toggleDrugDone('${courseId}','${drugDoc.id}',${checked ? "false" : "true"})">
+                ${checked ? "✅" : "❌"}
+              </button>
+            </div>
+
+            <div class="drugNote">${drug.note || "No note added yet."}</div>
+
+            <div class="drugItemActions">
+              ${drug.readLink ? `<a href="${drug.readLink}" target="_blank">Open Read Link</a>` : ""}
+            </div>
+          </div>
+        `;
+      });
+
+      html += `
+        </div>
+      </div>
+      `;
+    }
+
+    box.innerHTML = html || `<div class="rxEmpty">No drugs found yet.</div>`;
+
+    const overall = totalAll ? Math.round((doneAll / totalAll) * 100) : 0;
+
+    const mini = document.getElementById("drugTrackerMini");
+    if(mini) mini.innerText = overall + "%";
+
+    const hero = document.getElementById("drugHeroPercent");
+    if(hero) hero.innerText = overall + "%";
+
+  }catch(err){
+    console.error(err);
+    box.innerHTML = `<div class="rxEmpty">Failed to load Drug Tracker.</div>`;
+  }
+}
+
+window.printDrugTracker = function(){
+  window.print();
+};
+
+window.resetDrugTracker = async function(){
+  if(!window.currentFirebaseUID) return showMsg("Login first", "#e53935");
+
+  if(!confirm("Reset all Drug Tracker ticks?")) return;
+
+  try{
+    await window.fb.deleteDoc(
+      window.fb.doc(window.fb.db, "drugProgress", window.currentFirebaseUID)
+    );
+
+    showMsg("Drug Tracker reset ✅", "#00c853");
+    await loadDrugTracker();
+
+  }catch(err){
+    console.error(err);
+    showMsg("Reset failed", "#e53935");
+  }
+};
+
+window.toggleDrugDone = async function(courseId, drugId, value){
+  const user = window.fb.auth.currentUser;
+  if(!user) return showMsg("Login first", "#e53935");
+
+  try{
+    await window.fb.setDoc(
+      window.fb.doc(window.fb.db, "drugProgress", user.uid),
+      {
+        [courseId]: {
+          [drugId]: value
+        }
+      },
+      { merge:true }
+    );
+
+    showMsg(value ? "Drug marked done ✅" : "Drug marked pending ❌", "#00c853");
+    await loadDrugTracker();
+
+  }catch(err){
+    console.error(err);
+    showMsg("Failed to update drug", "#e53935");
+  }
+};
+
+window.toggleDrugCourseOpen = function(courseId){
+  const card = document.getElementById("drug-course-" + courseId);
+  if(card) card.classList.toggle("open");
+};
+
+window.openGroupHub = async function(){
+  switchAppSection("groupHubSection", "profile");
+  await loadGroupHub();
+};
+
+window.pendingGroupSessionId = "";
+
+window.selectGroupGender = async function(gender){
+  window.selectedGroupGender = gender;
+
+  const card = document.getElementById("groupJoinCard");
+  if(card) card.style.display = "none";
+
+  if(!window.pendingGroupSessionId){
+    return showMsg("Choose a grouping first", "#e53935");
+  }
+
+  await joinGroupHub(window.pendingGroupSessionId);
+};
+
+window.loadGroupHub = async function(){
+  const titleEl = document.getElementById("groupSessionTitle");
+  const metaEl = document.getElementById("groupSessionMeta");
+  const joinCard = document.getElementById("groupJoinCard");
+  const box = document.getElementById("myGroupBox");
+
+  if(!box) return;
+
+  box.innerHTML = `<div class="groupClosed">Loading Group Hub...</div>`;
+
+  try{
+   const sessionsSnap = await window.fb.getDocs(
+  window.fb.query(
+    window.fb.collection(window.fb.db, "groupSessions"),
+    window.fb.where("open", "==", true),
+    window.fb.orderBy("createdAtMs", "desc")
+  )
+); 
+    if(sessionsSnap.empty){
+      if(titleEl) titleEl.textContent = "No Grouping Yet";
+      if(metaEl) metaEl.textContent = "Admin has not created a grouping session.";
+      if(joinCard) joinCard.style.display = "none";
+      box.innerHTML = `<div class="groupClosed">No active grouping session yet.</div>`;
+      return;
+    }
+
+    
+    const uid = window.currentFirebaseUID;
+    const membershipRef = window.fb.doc(window.fb.db, "groupMemberships", uid);
+   const membershipSnap = await window.fb.getDoc(membershipRef);
+
+if(membershipSnap.exists()){
+
+  if(joinCard) joinCard.style.display = "none";
+
+  const m = membershipSnap.data();
+
+  const sessionDoc = await window.fb.getDoc(
+    window.fb.doc(window.fb.db, "groupSessions", m.sessionId)
+  );
+
+  if(!sessionDoc.exists()){
+    box.innerHTML = `<div class="groupClosed">Your grouping session no longer exists.</div>`;
+    return;
+  }
+
+  const session = sessionDoc.data();
+
+  if(titleEl) titleEl.textContent = session.title || "Class Groups";
+
+  if(metaEl){
+    metaEl.textContent =
+      `${session.stream === "A" ? "Class A - George" : session.stream === "B" ? "Class B - Action" : "Both Classes"} • Group size: ${session.groupSize || "-"}`;
+  }
+
+  await renderMyGroup(session, m.groupId, m.stream, m.sessionId);
+
+  return;
+}
+
+if(joinCard) joinCard.style.display = "none";
+
+let html = "";
+
+const userStream = String(
+  window.currentUserData?.classStream || ""
+).toUpperCase();
+
+if(!["A","B"].includes(userStream)){
+  showClassAssignBox();
+  return;
+}
+
+for(const sessionDoc of sessionsSnap.docs){
+
+  const session = sessionDoc.data();
+  const sessionId = sessionDoc.id;
+
+  const sessionStream = String(session.stream || "").toUpperCase();
+
+if(sessionStream !== "BOTH" && sessionStream !== userStream){
+  continue;
+}
+
+  html += `
+    <div class="myGroupCard"
+      onclick="joinGroupHub('${sessionId}')"
+      style="cursor:pointer;">
+
+      <div class="myGroupTitle">
+        ${session.title || sessionId}
+      </div>
+
+      <div class="myGroupMeta">
+        ${
+  session.stream === "A"
+    ? "Class A - George"
+    : session.stream === "B"
+      ? "Class B - Action"
+      : "Both Classes"
+}<br>
+        Group size: ${session.groupSize || "-"} •
+        ${session.groupCount || 0} groups<br>
+        Tap to join this grouping ⌄
+      </div>
+    </div>
+  `;
+}
+
+box.innerHTML =
+  html ||
+  `<div class="groupClosed">No open grouping found for your class.</div>`; 
+ 
+}catch(err){
+    console.error(err);
+    box.innerHTML = `<div class="groupClosed">Failed to load Group Hub.</div>`;
+  }
+};
+
+async function renderMyGroup(session, groupId, savedStream, sessionId){
+  const box = document.getElementById("myGroupBox");
+  if(!box) return;
+
+  const stream = String(
+  savedStream || window.currentUserData?.classStream || ""
+).toUpperCase();
+
+if(!["A","B"].includes(stream)){
+  box.innerHTML = `<div class="groupClosed">Your class stream was not found. Please assign your class again.</div>`;
+  return;
+}
+
+const groupRef = window.fb.doc(
+  window.fb.db,
+  "groupSessions",
+  sessionId,
+  "groups",
+  groupId
+);
+  const groupSnap = await window.fb.getDoc(groupRef);
+
+  if(!groupSnap.exists()){
+    box.innerHTML = `<div class="groupClosed">Your group was not found.</div>`;
+    return;
+  }
+
+  const group = groupSnap.data();
+
+  const membersSnap = await window.fb.getDocs(
+    window.fb.collection(window.fb.db, "groupSessions", sessionId, "groups", groupId, "members")
+  );
+
+  let membersHtml = "";
+
+  membersSnap.docs.forEach(docSnap=>{
+    const m = docSnap.data();
+
+    membersHtml += `
+      <div class="groupMemberRow">
+        <div>
+          <div class="groupMemberName">${m.name || m.username || m.userID || "Unknown user"}</div>
+          <div class="groupMemberMeta">@${m.username || "-"} • ID: ${m.userID || "-"}</div>
+        </div>
+        <div class="groupGenderBadge">${m.gender || "-"}</div>
+      </div>
+    `;
+  });
+
+  box.innerHTML = `
+    <div class="myGroupCard">
+      <div class="myGroupTitle">${group.name || groupId}</div>
+      <div class="myGroupMeta">
+        ${session.title || "Class Group"}<br>
+        Members: ${membersSnap.size}/${session.groupSize || "-"} • Male: ${group.maleCount || 0} • Female: ${group.femaleCount || 0}
+      </div>
+
+      ${group.whatsappLink ? `<a class="groupWhatsappBtn" href="${group.whatsappLink}" target="_blank">Join WhatsApp Group</a>` : ""}
+<button class="groupWhatsappBtn" onclick="printMyGroupMembers()">🖨 Print Group Members</button>
+      <div class="groupMemberList">
+        ${membersHtml || `<div class="groupClosed">No members yet.</div>`}
+      </div>
+    </div>
+  `;
+}
+
+window.printMyGroupMembers = function(){
+  const card = document.getElementById("myGroupBox");
+  if(!card) return showMsg("No group to print", "#e53935");
+
+  const win = window.open("", "_blank");
+
+  win.document.write(`
+    <html>
+      <head>
+        <title>My Group Members</title>
+        <style>
+          body{font-family:Arial,sans-serif;padding:24px;color:#10233f;}
+          .groupMemberRow{padding:12px;border:1px solid #ddd;border-radius:12px;margin-bottom:10px;}
+          .groupMemberName{font-weight:900;font-size:16px;}
+          .groupMemberMeta{font-size:13px;color:#555;margin-top:4px;}
+          .groupGenderBadge{font-size:12px;font-weight:900;}
+          .groupWhatsappBtn{display:none;}
+        </style>
+      </head>
+      <body>
+        <h1>👥 My Group Members</h1>
+        ${card.innerHTML}
+        <script>
+          window.onload = function(){
+            setTimeout(function(){ window.print(); }, 300);
+          };
+        <\/script>
+      </body>
+    </html>
+  `);
+
+  win.document.close();
+};
+
+window.ownerRemoveGroupMember = async function(sessionId, groupId, memberUid, gender){
+  if(!confirm("Remove this member from the group?")) return;
+
+  try{
+    const batch = window.fb.writeBatch(window.fb.db);
+
+    const memberRef = window.fb.doc(
+      window.fb.db,
+      "groupSessions",
+      sessionId,
+      "groups",
+      groupId,
+      "members",
+      memberUid
+    );
+
+    const membershipRef = window.fb.doc(
+      window.fb.db,
+      "groupMemberships",
+      memberUid
+    );
+
+    const groupRef = window.fb.doc(
+      window.fb.db,
+      "groupSessions",
+      sessionId,
+      "groups",
+      groupId
+    );
+
+    batch.delete(memberRef);
+    batch.delete(membershipRef);
+
+    batch.set(groupRef, {
+      totalCount: window.fb.increment(-1),
+      maleCount: gender === "male" ? window.fb.increment(-1) : window.fb.increment(0),
+      femaleCount: gender === "female" ? window.fb.increment(-1) : window.fb.increment(0),
+      updatedAtMs: Date.now()
+    }, { merge:true });
+
+    await batch.commit();
+
+    showMsg("Member removed ✅", "#00c853");
+    await loadGroupAdminManager();
+
+  }catch(err){
+    console.error(err);
+    showMsg("Only owner can remove members", "#e53935");
+  }
+};
+
+window.joinGroupHub = async function(sessionId){
+  let gender = String(window.currentUserData?.gender || "").toLowerCase();
+
+if(!gender){
+  gender = String(window.selectedGroupGender || "").toLowerCase();
+}
+
+if(!["male","female"].includes(gender)){
+
+  window.pendingGroupSessionId = sessionId;
+
+  const card = document.getElementById("groupJoinCard");
+  if(card) card.style.display = "block";
+
+  return;
+}
+
+const stream = String(window.currentUserData?.classStream || "").toUpperCase();
+
+if(!["A","B"].includes(stream)){
+  return showClassAssignBox();
+}
+
+  if(!gender) return showMsg("Select male or female first", "#e53935");
+  if(!window.currentFirebaseUID) return showMsg("Login first", "#e53935");
+
+  try{
+    const uid = window.currentFirebaseUID;
+    const user = window.currentUserData || {};
+
+    const sessionRef = window.fb.doc(window.fb.db, "groupSessions", sessionId);
+    const sessionSnap = await window.fb.getDoc(sessionRef);
+
+    if(!sessionSnap.exists()) return showMsg("No active grouping", "#e53935");
+
+    const session = sessionSnap.data();
+
+    if(session.open !== true) return showMsg("Grouping is closed", "#e53935");
+
+    if(user.admin === true && session.includeAdmins !== true){
+      return showMsg("Admins are not included in this grouping", "#e53935");
+    }
+
+    const membershipRef = window.fb.doc(window.fb.db, "groupMemberships", uid);
+    const oldMembership = await window.fb.getDoc(membershipRef);
+
+    if(oldMembership.exists()){
+      showMsg("You already joined a group", "#e53935");
+      await loadGroupHub();
+      return;
+    }
+
+    const groupsSnap = await window.fb.getDocs(
+  window.fb.collection(window.fb.db, "groupSessions", sessionId, "groups")
+);
+
+    const groupSize = Number(session.groupSize || 0);
+    if(!groupSize) return showMsg("Invalid group size", "#e53935");
+
+    let groups = groupsSnap.docs.map(d => ({ id:d.id, ...d.data() }))
+      .filter(g => Number(g.totalCount || 0) < groupSize);
+
+    if(!groups.length) return showMsg("All groups are full", "#e53935");
+
+    groups.sort((a,b)=>{
+      const genderKey = gender === "male" ? "maleCount" : "femaleCount";
+      const diff = Number(a[genderKey] || 0) - Number(b[genderKey] || 0);
+      if(diff !== 0) return diff;
+      return Number(a.totalCount || 0) - Number(b.totalCount || 0);
+    });
+
+    const bestFew = groups.slice(0, Math.min(3, groups.length));
+const chosen = bestFew[Math.floor(Math.random() * bestFew.length)];
+
+const groupRef = window.fb.doc(
+  window.fb.db,
+  "groupSessions",
+  sessionId,
+  "groups",
+  chosen.id
+);
+
+const memberRef = window.fb.doc(
+  window.fb.db,
+  "groupSessions",
+  sessionId,
+  "groups",
+  chosen.id,
+  "members",
+  uid
+);
+
+const batch = window.fb.writeBatch(window.fb.db);
+    batch.set(memberRef, {
+      uid,
+      name: user.name || user.displayName || "",
+      username: user.username || "",
+      userID: user.userID || "",
+      gender,
+      joinedAt: window.fb.serverTimestamp()
+    }, { merge:true });
+
+    batch.set(membershipRef, {
+      uid,
+      sessionId,
+      groupId: chosen.id,
+      groupName: chosen.name || chosen.id,
+      groupingTitle: session.title || "Class Groups",
+      stream,
+      gender,
+      joinedAt: window.fb.serverTimestamp()
+    }, { merge:true });
+
+    batch.set(groupRef, {
+      totalCount: window.fb.increment(1),
+      maleCount: window.fb.increment(gender === "male" ? 1 : 0),
+      femaleCount: window.fb.increment(gender === "female" ? 1 : 0)
+    }, { merge:true });
+
+    await batch.commit();
+    await window.fb.setDoc(
+  window.fb.doc(window.fb.db, "users", uid),
+  {
+    gender,
+    updatedAt: window.fb.serverTimestamp()
+  },
+  { merge:true }
+);
+
+window.currentUserData = {
+  ...(window.currentUserData || {}),
+  gender
+};
+
+    showMsg("Group joined ✅", "#00c853");
+    await loadGroupHub();
+
+  }catch(err){
+    console.error(err);
+    showMsg("Failed to join group", "#e53935");
+  }
+};
+
+window.showClassAssignBox = function(){
+  const box = document.getElementById("myGroupBox");
+  if(!box) return;
+
+  box.innerHTML = `
+    <div class="groupJoinCard">
+      <div class="groupJoinTitle">Assign My Class</div>
+      <div class="groupJoinSub">Select your class identity before joining groups.</div>
+
+      <button class="btn" onclick="assignMyClassStream('A')">Class A - George</button>
+      <button class="btn secondary" onclick="assignMyClassStream('B')">Class B - Action</button>
+    </div>
+  `;
+};
+
+window.assignMyClassStream = async function(stream){
+  if(!window.currentFirebaseUID) return showMsg("Login first", "#e53935");
+
+  try{
+    await window.fb.setDoc(
+      window.fb.doc(window.fb.db, "users", window.currentFirebaseUID),
+      {
+        classStream: stream,
+classStreamName:
+  stream === "A"
+    ? "George"
+    : stream === "B"
+      ? "Action"
+      : "Both Classes",        updatedAt: window.fb.serverTimestamp()
+      },
+      { merge:true }
+    );
+
+    window.currentUserData = {
+      ...(window.currentUserData || {}),
+      classStream: stream,
+      classStreamName: stream === "A" ? "George" : "Action"
+    };
+
+    showMsg("Class assigned ✅", "#00c853");
+    await loadGroupHub();
+
+  }catch(err){
+    console.error(err);
+    showMsg("Failed to assign class", "#e53935");
+  }
+};
+
+window.toggleGroupBox = function(id){
+  const box = document.getElementById(id);
+  if(!box) return;
+  box.style.display = box.style.display === "none" ? "block" : "none";
+};
+
+window.toggleGroupBox = function(id){
+  const box = document.getElementById(id);
+  if(!box) return;
+
+  box.style.display = box.style.display === "none" ? "block" : "none";
+};
 
 window.openRxProgress = async function(){
   switchAppSection("rxProgressSection", "profile");
@@ -8903,6 +11113,14 @@ window.openRxProgress = async function(){
 window.closeRxProgress = function(){
   document.getElementById("rxProgressModal").style.display = "none";
 }
+
+
+window.toggleAdminRxCourse = function(courseId){
+  const box = document.getElementById("admin-rx-topics-" + courseId);
+  if(!box) return;
+
+  box.style.display = box.style.display === "none" ? "block" : "none";
+};
 
 window.loadRxProgress = async function(){
   const user = window.fb.auth.currentUser;
@@ -8981,10 +11199,10 @@ window.loadRxProgress = async function(){
       `;
     });
 
-    html += `
-        </details>
-      </div>
-    `;
+  html += `
+    </div>
+  </div>
+`;
   }
 
   box.innerHTML = html || "No courses posted yet.";
