@@ -1,26 +1,30 @@
 {
-  "name": "functions",
-  "description": "Cloud Functions for Firebase",
+  "name": "pharmagame-firebase",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
   "scripts": {
-    "lint": "eslint .",
-    "serve": "firebase emulators:start --only functions",
-    "shell": "firebase functions:shell",
-    "start": "npm run shell",
-    "deploy": "firebase deploy --only functions",
-    "logs": "firebase functions:log"
+    "migrate": "node scripts/migrate-xlsx-to-firebase.mjs",
+    "serve": "firebase emulators:start --only hosting,firestore",
+    "deploy": "firebase deploy --only hosting,firestore:rules,firestore:indexes,storage"
   },
-  "engines": {
-    "node": "24"
-  },
-  "main": "index.js",
   "dependencies": {
-    "firebase-admin": "^13.8.0",
-    "firebase-functions": "^7.0.0"
+    "@capacitor/android": "^8.3.1",
+    "@capacitor/cli": "^8.3.1",
+    "@capacitor/core": "^8.3.1",
+    "@capacitor/push-notifications": "^8.0.3",
+    "@capawesome/capacitor-badge": "^8.0.2",
+    "firebase": "^12.13.0",
+    "firebase-admin": "^13.9.0",
+    "xlsx": "^0.18.5"
   },
   "devDependencies": {
-    "eslint": "^8.15.0",
-    "eslint-config-google": "^0.14.0",
-    "firebase-functions-test": "^3.4.1"
+    "@capacitor/assets": "^3.0.5",
+    "firebase-tools": "^14.0.0"
   },
-  "private": true
+  "description": "This folder is the Firebase version of the PHARMAGAME sources. It replaces the Google Apps Script and Google Sheets backend with Firebase Hosting, Firebase Auth, and Cloud Firestore while keeping the same game concepts:",
+  "main": "migrate-to-firebase.js",
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
 }
