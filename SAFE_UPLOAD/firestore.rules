@@ -29,26 +29,33 @@ service cloud.firestore {
       return signedIn() && request.auth.uid == uid;
     }
 
+    // Public profiles are readable by all signed-in users (the app builds
+    // leaderboards from the whole collection). Users may only write their
+    // own doc, and never the privileged fields that grant admin rights.
     match /users/{uid} {
       allow read: if signedIn();
       allow create, delete: if isAdmin();
-
-      allow update: if isAdmin() || isSelf(uid);
+      allow update: if (isAdmin() || isSelf(uid))
+        && !request.resource.data.diff(resource.data).changedKeys().hasAny(["admin", "isBoss", "role"]);
     }
 
+    // Notifications: anyone signed in can read; only admins create/delete;
+    // users may only mark their own read via the readBy field.
     match /notifications/{docId} {
       allow read: if signedIn();
-      allow create, update, delete: if isAdmin();
-
-      // allow users to mark notifications as read
-      allow update: if signedIn()
-        && request.resource.data.diff(resource.data).changedKeys().hasOnly(["readBy"]);
+      allow create, delete: if isAdmin();
+      allow update: if isAdmin()
+        || (signedIn()
+          && request.resource.data.diff(resource.data).changedKeys().hasOnly(["readBy"]));
     }
 
+    // Anonymous chat: signed-in users post and react; admins moderate.
     match /anonymousChat/{docId} {
       allow read: if signedIn();
       allow create: if signedIn();
-      allow update, delete: if isAdmin();
+      allow update: if signedIn()
+        && request.resource.data.diff(resource.data).changedKeys().hasOnly(["reactions", "updatedAtMs"]);
+      allow delete: if isAdmin();
     }
 
     match /questions/{docId} {
@@ -61,27 +68,22 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
 
-    match /leaderboard/{docId} {
+    // Users post their own results (daily reward flow); admins manage all.
+    match /leaderboard/{uid} {
       allow read: if signedIn();
-      allow write: if isAdmin();
+      allow write: if isAdmin() || isSelf(uid);
     }
 
     match /payments/{docId} {
-  allow get: if signedIn();
-  allow list: if isAdmin();
-  allow write: if isAdmin();
-}
+      allow get: if signedIn();
+      allow list: if isAdmin();
+      allow write: if isAdmin();
+    }
 
-match /paymentResets/{docId} {
-  allow get, list: if isAdmin();
-  allow write: if isAdmin();
-}
-
-match /users/{uid} {
-  allow read: if signedIn();
-  allow create, delete: if isAdmin();
-  allow update: if isAdmin() || isSelf(uid);
-}
+    match /paymentResets/{docId} {
+      allow get, list: if isAdmin();
+      allow write: if isAdmin();
+    }
 
     match /specialPayments/{docId} {
       allow read: if signedIn();
@@ -113,6 +115,9 @@ match /users/{uid} {
       allow write: if isAdmin();
     }
 
+    // Lookup indexes: public reads support the app's username/userID login
+    // lookups. Users may only manage the entries that belong to them (uid
+    // match); admins manage everything.
     match /loginIndex/{key} {
       allow get: if true;
       allow list: if false;
@@ -121,84 +126,29 @@ match /users/{uid} {
       allow update, delete: if isAdmin()
         || (signedIn() && resource.data.uid == request.auth.uid);
     }
+
     match /usernames/{username} {
-  allow get: if true;
-  allow list: if false;
-  allow create, update, delete: if signedIn();
-}
+      allow get: if true;
+      allow list: if false;
+      allow create: if signedIn()
+        && request.resource.data.uid == request.auth.uid;
+      allow update, delete: if isAdmin()
+        || (signedIn() && resource.data.uid == request.auth.uid);
+    }
 
-match /userIds/{userId} {
-  allow get: if true;
-  allow list: if false;
-  allow create, update, delete: if signedIn();
-}
-match /notifications/{docId} {
-  allow read: if signedIn();
-  allow create, delete: if isAdmin();
-  allow update: if isAdmin()
-    || (signedIn()
-      && request.resource.data.diff(resource.data).changedKeys().hasOnly(["readBy"]));
-}
+    match /userIds/{userId} {
+      allow get: if true;
+      allow list: if false;
+      allow create: if signedIn()
+        && request.resource.data.uid == request.auth.uid;
+      allow update, delete: if isAdmin()
+        || (signedIn() && resource.data.uid == request.auth.uid);
+    }
 
-match /anonymousChat/{docId} {
-  allow read: if signedIn();
-  allow create: if signedIn();
-
-  // allow users to react with emojis
-  allow update: if signedIn()
-    && request.resource.data.diff(resource.data).changedKeys()
-      .hasOnly(["reactions", "updatedAtMs"]);
-
-  allow update, delete: if isAdmin();
-}
-match /userIds/{id} {
-  allow get: if true;
-  allow list: if false;
-  allow create, update, delete: if signedIn();
-}
-
-match /usernames/{name} {
-  allow get: if true;
-  allow list: if false;
-  allow create, update, delete: if signedIn();
-}
-
-match /loginIndex/{key} {
-  allow get: if true;
-  allow list: if false;
-  allow create, update, delete: if signedIn();
-}
-
-match /leaderboard/{uid} {
-  allow read: if signedIn();
-  allow write: if isAdmin() || isSelf(uid);
-}
-
-match /webhookLogs/{docId} {
-  allow get, list: if isAdmin();
-  allow write: if isAdmin();
-}
-
-match /users/{uid} {
-  allow read: if signedIn();
-  allow create, delete: if isAdmin();
-  allow update: if isAdmin() || isSelf(uid);
-}
-
-match /userIds/{userId} {
-  allow get, list: if signedIn();
-  allow create, update, delete: if isAdmin();
-}
-
-match /leaderboard/{uid} {
-  allow read: if signedIn();
-  allow write: if isAdmin() || isSelf(uid);
-}
-
-match /awards/{docId} {
-  allow read: if signedIn();
-  allow create, update, delete: if isAdmin();
-}
+    match /webhookLogs/{docId} {
+      allow get, list: if isAdmin();
+      allow write: if isAdmin();
+    }
 
   }
 }
