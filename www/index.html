@@ -2719,7 +2719,7 @@ You’re offline — reconnect to continue
 
   <div class="groupHero">
     <div>
-      oupHeroTitle" id="groupSessionTitle">Class Groups</div>
+      <div class="groupHeroTitle" id="groupSessionTitle">Class Groups</div>
       <div class="groupHeroSub" id="groupSessionMeta">Loading grouping session...</div>
     </div>
     <div id="groupHeroStatus">👥</div>
@@ -10848,57 +10848,6 @@ window.printMyGroupMembers = function(){
   `);
 
   win.document.close();
-};
-
-window.ownerRemoveGroupMember = async function(sessionId, groupId, memberUid, gender){
-  if(!confirm("Remove this member from the group?")) return;
-
-  try{
-    const batch = window.fb.writeBatch(window.fb.db);
-
-    const memberRef = window.fb.doc(
-      window.fb.db,
-      "groupSessions",
-      sessionId,
-      "groups",
-      groupId,
-      "members",
-      memberUid
-    );
-
-    const membershipRef = window.fb.doc(
-      window.fb.db,
-      "groupMemberships",
-      memberUid
-    );
-
-    const groupRef = window.fb.doc(
-      window.fb.db,
-      "groupSessions",
-      sessionId,
-      "groups",
-      groupId
-    );
-
-    batch.delete(memberRef);
-    batch.delete(membershipRef);
-
-    batch.set(groupRef, {
-      totalCount: window.fb.increment(-1),
-      maleCount: gender === "male" ? window.fb.increment(-1) : window.fb.increment(0),
-      femaleCount: gender === "female" ? window.fb.increment(-1) : window.fb.increment(0),
-      updatedAtMs: Date.now()
-    }, { merge:true });
-
-    await batch.commit();
-
-    showMsg("Member removed ✅", "#00c853");
-    await loadGroupAdminManager();
-
-  }catch(err){
-    console.error(err);
-    showMsg("Only owner can remove members", "#e53935");
-  }
 };
 
 window.joinGroupHub = async function(sessionId){

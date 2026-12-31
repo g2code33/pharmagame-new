@@ -2725,18 +2725,15 @@ You’re offline — reconnect to continue
     <div id="groupHeroStatus">👥</div>
   </div>
 
-  <div class="groupJoinCard" id="groupJoinCard">
-    <div class="groupJoinTitle">Join a Group</div>
-    <div class="groupJoinSub">Select your gender first so the app can balance groups.</div>
+  <div class="groupJoinCard" id="groupJoinCard" style="display:none;">
+  <div class="groupJoinTitle">Select Gender</div>
+  <div class="groupJoinSub">Choose your gender before joining this grouping.</div>
 
-    <select id="groupGenderSelect" class="field">
-      <option value="">Select gender</option>
-      <option value="male">Male</option>
-      <option value="female">Female</option>
-    </select>
-
-    <button class="btn" onclick="joinGroupHub()">Join Group</button>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;">
+    <button class="btn" onclick="selectGroupGender('male')">Male</button>
+    <button class="btn secondary" onclick="selectGroupGender('female')">Female</button>
   </div>
+</div>
 
   <div id="myGroupBox"></div>
 
@@ -3089,8 +3086,8 @@ window.lastLeadPopupRank = 0;
 window.finalWinnerShown = false;
 window.lastLeadPopupTime = 0;
 
-const APP_VERSION = "1.0.7";
-const LATEST_APP_VERSION = "1.0.7";
+const APP_VERSION = "1.0.8";
+const LATEST_APP_VERSION = "1.0.8";
 
 function updateOfflineBanner(){
   const banner = document.getElementById("offlineBanner");
@@ -10619,6 +10616,21 @@ window.openGroupHub = async function(){
   await loadGroupHub();
 };
 
+window.pendingGroupSessionId = "";
+
+window.selectGroupGender = async function(gender){
+  window.selectedGroupGender = gender;
+
+  const card = document.getElementById("groupJoinCard");
+  if(card) card.style.display = "none";
+
+  if(!window.pendingGroupSessionId){
+    return showMsg("Choose a grouping first", "#e53935");
+  }
+
+  await joinGroupHub(window.pendingGroupSessionId);
+};
+
 window.loadGroupHub = async function(){
   const titleEl = document.getElementById("groupSessionTitle");
   const metaEl = document.getElementById("groupSessionMeta");
@@ -10839,27 +10851,20 @@ window.printMyGroupMembers = function(){
 };
 
 window.joinGroupHub = async function(sessionId){
-  let gender = document.getElementById("groupGenderSelect")?.value;
+  let gender = String(window.currentUserData?.gender || "").toLowerCase();
 
 if(!gender){
-  gender = String(window.currentUserData?.gender || "").toLowerCase();
-}
-
-if(!gender){
-  gender = prompt("Select gender: type male or female", "male");
-  gender = String(gender || "").toLowerCase().trim();
+  gender = String(window.selectedGroupGender || "").toLowerCase();
 }
 
 if(!["male","female"].includes(gender)){
-  return showMsg("Select male or female first", "#e53935");
-}
 
-if(!gender){
-  gender = String(window.currentUserData?.gender || "").toLowerCase();
-}
+  window.pendingGroupSessionId = sessionId;
 
-if(!gender){
-  return showMsg("Select male or female first", "#e53935");
+  const card = document.getElementById("groupJoinCard");
+  if(card) card.style.display = "block";
+
+  return;
 }
 
 const stream = String(window.currentUserData?.classStream || "").toUpperCase();
@@ -10898,7 +10903,7 @@ if(!["A","B"].includes(stream)){
     }
 
     const groupsSnap = await window.fb.getDocs(
-  window.fb.collection(window.fb.db, "groupSessions", sessionId, "groups", groupId, "members")
+  window.fb.collection(window.fb.db, "groupSessions", sessionId, "groups")
 );
 
     const groupSize = Number(session.groupSize || 0);
@@ -10917,14 +10922,12 @@ if(!["A","B"].includes(stream)){
     });
 
     const bestFew = groups.slice(0, Math.min(3, groups.length));
-    const chosen = bestFew[Math.floor(Math.random() * bestFew.length)];
+const chosen = bestFew[Math.floor(Math.random() * bestFew.length)];
 
-   const groupRef = window.fb.doc(
+const groupRef = window.fb.doc(
   window.fb.db,
   "groupSessions",
-  "current",
-  "streams",
-  stream,
+  sessionId,
   "groups",
   chosen.id
 );
@@ -10932,16 +10935,14 @@ if(!["A","B"].includes(stream)){
 const memberRef = window.fb.doc(
   window.fb.db,
   "groupSessions",
-  "current",
-  "streams",
-  stream,
+  sessionId,
   "groups",
   chosen.id,
   "members",
   uid
 );
-    const batch = window.fb.writeBatch(window.fb.db);
 
+const batch = window.fb.writeBatch(window.fb.db);
     batch.set(memberRef, {
       uid,
       name: user.name || user.displayName || "",
